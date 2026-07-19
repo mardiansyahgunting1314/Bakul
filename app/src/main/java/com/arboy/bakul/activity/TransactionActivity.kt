@@ -8,19 +8,18 @@ import android.widget.AdapterView
 import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.ArrayAdapter
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.arboy.bakul.R
 import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.database.Wallet
+import com.arboy.bakul.databinding.ActivityTransactionBinding
 import com.arboy.bakul.util.PreferenceUtil
 import com.arboy.bakul.viewmodel.WalletViewModel
-import kotlinx.android.synthetic.main.activity_transaction.*
-import kotlinx.android.synthetic.main.toolbar_view.*
-import kotlinx.android.synthetic.main.toolbar_view.tvTitle
 
 class TransactionActivity : BaseActivity() {
 
     private lateinit var walletViewModel: WalletViewModel
+    private lateinit var binding: ActivityTransactionBinding
     private var type: String? = null
     private var wallet_type: String? = null
     private var wallet_id: Long? = null
@@ -30,36 +29,32 @@ class TransactionActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_transaction)
+        binding = ActivityTransactionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        // set status bar color white
         transparentStatusBar()
 
-        //Setting up ViewModel and LiveData
-        walletViewModel = ViewModelProviders.of(this).get(WalletViewModel::class.java)
+        walletViewModel = ViewModelProvider(this).get(WalletViewModel::class.java)
 
         initView()
     }
 
     @SuppressLint("SetTextI18n")
     private fun initView(){
+        binding.ivOut.setImageDrawable(getBackground(R.drawable.send))
+        binding.ivWallet.setImageDrawable(getBackground(R.drawable.credit_card))
+        binding.ivDesc.setImageDrawable(getBackground(R.drawable.credit_card))
 
-        // set background
-        ivOut.setImageDrawable(getBackground(R.drawable.send))
-        ivWallet.setImageDrawable(getBackground(R.drawable.credit_card))
-        ivDesc.setImageDrawable(getBackground(R.drawable.credit_card))
+        binding.toolbar.tvTitle.text = "Transaksi Baru"
 
-        tvTitle.text = "Transaksi Baru"
-
-        // set spinner data
         val values : Array<String> = arrayOf("Uang Masuk", "Uang Keluar")
-        tvText02.adapter = ArrayAdapter<String>(
+        binding.tvText02.adapter = ArrayAdapter<String>(
             applicationContext,
             android.R.layout.simple_list_item_1,
             values
         )
-        // set spinner event choose
-        tvText02.onItemSelectedListener = object : OnItemSelectedListener {
+
+        binding.tvText02.onItemSelectedListener = object : OnItemSelectedListener {
             override fun onItemSelected(adapterView: AdapterView<*>, view: View, i: Int, l: Long) {
                 type = adapterView.selectedItem as String?
             }
@@ -67,13 +62,12 @@ class TransactionActivity : BaseActivity() {
             override fun onNothingSelected(adapterView: AdapterView<*>?) {}
         }
 
-        //Get wallet active and set to custom spinner
         walletViewModel.getWalletActive().observe(this, Observer {
             val customDropDownAdapter = com.arboy.bakul.adapter.SpinnerAdapter(this, it)
-            tvText06.adapter = customDropDownAdapter
+            binding.tvText06.adapter = customDropDownAdapter
         })
 
-        tvText06.onItemSelectedListener = object : OnItemSelectedListener {
+        binding.tvText06.onItemSelectedListener = object : OnItemSelectedListener {
             override fun onItemSelected(adapterView: AdapterView<*>, view: View, i: Int, l: Long) {
                 wallet = adapterView.selectedItem as Wallet
                 wallet_type = wallet.title
@@ -84,26 +78,20 @@ class TransactionActivity : BaseActivity() {
             override fun onNothingSelected(adapterView: AdapterView<*>?) {}
         }
 
-        ivBack.setOnClickListener {
+        binding.toolbar.ivBack.setOnClickListener {
             finish()
         }
 
-        btnSendTrans.setOnClickListener {
+        binding.btnSendTrans.setOnClickListener {
             addTransaction()
         }
     }
 
-    /*
-    * Add transaction function with validate input
-    * */
     private fun addTransaction(){
         if (validateFields()){
+            saldo = binding.tvTitleSuccess.text.toString()
 
-            saldo = tvTitleSuccess.text.toString()
-
-            // for update saldo to room database and preference
             if (type.equals("Uang Masuk")){
-
                 val updateSaldo: String = wallet_saldo?.toInt()?.plus(saldo!!.toInt()).toString()
                 walletViewModel.udpateWalletSaldo(updateSaldo, wallet)
 
@@ -114,7 +102,6 @@ class TransactionActivity : BaseActivity() {
                 }
 
             }else if (type.equals("Uang Keluar")){
-
                 val updateSaldo: String = wallet_saldo?.toInt()?.minus(saldo!!.toInt()).toString()
                 walletViewModel.udpateWalletSaldo(updateSaldo, wallet)
 
@@ -125,8 +112,7 @@ class TransactionActivity : BaseActivity() {
                 }
             }
 
-            // add transaction to room database and go to screen notification success
-            val transaction = Transaction(id = null, nominal = saldo!!, type = type.toString(), wallet_type = wallet_type.toString(), desc = tvText09.text.toString())
+            val transaction = Transaction(id = null, nominal = saldo!!, type = type.toString(), wallet_type = wallet_type.toString(), desc = binding.tvText09.text.toString())
             walletViewModel.saveTransaction(transaction)
             val intent = Intent(applicationContext, SuccessTransactionActivity::class.java)
             intent.putExtra("type", type)
@@ -136,30 +122,26 @@ class TransactionActivity : BaseActivity() {
         }
     }
 
-    /*
-    * Validate field input wording
-    * */
     private fun validateFields(): Boolean {
-        if (tvTitleSuccess.text.isEmpty()) {
-            tvTitleSuccess.error = getString(R.string.pleaseEnterSaldo)
-            tvTitleSuccess.requestFocus()
+        if (binding.tvTitleSuccess.text.isEmpty()) {
+            binding.tvTitleSuccess.error = getString(R.string.pleaseEnterSaldo)
+            binding.tvTitleSuccess.requestFocus()
             return false
         }
-        if (tvTitleSuccess.text.toString() == "0") {
-            tvTitleSuccess.error = getString(R.string.pleaseEnterSaldo)
-            tvTitleSuccess.requestFocus()
+        if (binding.tvTitleSuccess.text.toString() == "0") {
+            binding.tvTitleSuccess.error = getString(R.string.pleaseEnterSaldo)
+            binding.tvTitleSuccess.requestFocus()
             return false
         }
         if (wallet_saldo.toString() == "0") {
-            tvTitleSuccess.error = getString(R.string.str_kurang)
-            tvTitleSuccess.requestFocus()
+            binding.tvTitleSuccess.error = getString(R.string.str_kurang)
+            binding.tvTitleSuccess.requestFocus()
             return false
         }
         if (wallet_type.toString().isEmpty()) {
-            tvTitleSuccess.error = getString(R.string.str_kurang)
+            binding.tvTitleSuccess.error = getString(R.string.str_kurang)
             return false
         }
         return true
     }
-
 }

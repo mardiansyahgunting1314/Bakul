@@ -3,24 +3,23 @@ package com.arboy.bakul.activity
 import android.content.Intent
 import android.os.Bundle
 import com.arboy.bakul.R
-import kotlinx.android.synthetic.main.activity_succes_register.*
-
-//import kotlinx.android.synthetic.main.activity_success_register
+import com.arboy.bakul.databinding.ActivitySuccesRegisterBinding
 
 class SuccessRegisterActivity : BaseActivity() {
 
+    private lateinit var binding: ActivitySuccesRegisterBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_succes_register)
+        binding = ActivitySuccesRegisterBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         transparentStatusBar()
 
-        ivThumbsUp.setImageDrawable(getBackground(R.drawable.ic_jempul))
-        btnToMain.setOnClickListener {
+        binding.ivThumbsUp.setImageDrawable(getBackground(R.drawable.ic_jempul))
+        binding.btnToMain.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
         }
-
     }
-
 }

@@ -3,7 +3,7 @@ package com.arboy.bakul.activity
 import android.annotation.SuppressLint
 import android.os.Bundle
 import com.arboy.bakul.R
-import kotlinx.android.synthetic.main.activity_succes_transaction.*
+import com.arboy.bakul.databinding.ActivitySuccesTransactionBinding
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -11,9 +11,12 @@ import java.util.*
 
 class SuccessTransactionActivity : BaseActivity() {
 
+    private lateinit var binding: ActivitySuccesTransactionBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_succes_transaction)
+        binding = ActivitySuccesTransactionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         transparentStatusBar()
         initView()
@@ -26,33 +29,28 @@ class SuccessTransactionActivity : BaseActivity() {
             val type: String = intent.getStringExtra("type").toString()
             val saldo: String = intent.getStringExtra("saldo").toString()
 
-            // set background
-            ivSuccess.setImageDrawable(getBackground(R.drawable.bg_success_party))
+            binding.ivSuccess.setImageDrawable(getBackground(R.drawable.bg_success_party))
 
-            // set text color base on type transaction
             if (type == "Uang Keluar"){
-                tvType.setTextColor(getColor(R.color.red_bg))
-                tvValue.setTextColor(getColor(R.color.red_bg))
+                binding.tvType.setTextColor(getColor(R.color.red_bg))
+                binding.tvValue.setTextColor(getColor(R.color.red_bg))
             }else{
-                tvType.setTextColor(getColor(R.color.color_black_text))
-                tvValue.setTextColor(getColor(R.color.color_black_text))
+                binding.tvType.setTextColor(getColor(R.color.color_black_text))
+                binding.tvValue.setTextColor(getColor(R.color.color_black_text))
             }
-            tvType.text = type
+            binding.tvType.text = type
 
-            // auto number formatting
             val formatter: NumberFormat = DecimalFormat("#,###")
             val saldoValue: Int? = saldo.toInt()
-            tvValue.text = "Rp. " + formatter.format(saldoValue)
+            binding.tvValue.text = "Rp. " + formatter.format(saldoValue)
 
-            // get date now
             val sdf = SimpleDateFormat("dd MMM yyyy")
             val currentDate = sdf.format(Date())
-            tvDate2.text = currentDate
+            binding.tvDate2.text = currentDate
         }
 
-        btnClose.setOnClickListener {
+        binding.btnClose.setOnClickListener {
             finish()
         }
     }
-
 }
