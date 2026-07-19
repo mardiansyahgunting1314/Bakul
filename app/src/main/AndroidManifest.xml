@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.arboy.bakul">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="false"
@@ -37,7 +36,8 @@
             android:theme="@style/AppTheme.StatusBarWhite" />
         <activity
             android:name=".activity.SplashActivity"
-            android:theme="@style/AppTheme.StatusBarCustom">
+            android:theme="@style/AppTheme.StatusBarCustom"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
