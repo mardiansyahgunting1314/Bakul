@@ -3,9 +3,11 @@ package com.arboy.bakul.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.viewModelScope
 import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.database.Wallet
 import com.arboy.bakul.repository.WalletRepository
+import kotlinx.coroutines.launch
 
 class WalletViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -15,39 +17,44 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
     private val allTransactionList: LiveData<List<Transaction>> = repository.getTransactionList()
 
     fun saveTodo(wallet: Wallet) {
-        repository.saveWallet(wallet)
+        viewModelScope.launch {
+            repository.saveWallet(wallet)
+        }
     }
 
     fun deleteTodo(wallet: Wallet) {
-        repository.deleteWallets(wallet)
+        viewModelScope.launch {
+            repository.deleteWallets(wallet)
+        }
     }
 
     fun udpateWalletStatus(status: Int, wallet: Wallet) {
-        repository.updateWalletStatus(status, wallet)
+        viewModelScope.launch {
+            repository.updateWalletStatus(status, wallet)
+        }
     }
 
     fun udpateWalletSaldo(saldo: String, wallet: Wallet) {
-        repository.updateWalletSaldo(saldo, wallet)
+        viewModelScope.launch {
+            repository.updateWalletSaldo(saldo, wallet)
+        }
     }
 
-    fun getAllTodoList(): LiveData<List<Wallet>> {
-        return allWalletList
-    }
+    fun getAllTodoList(): LiveData<List<Wallet>> = allWalletList
 
-    fun getWalletActive(): LiveData<List<Wallet>> {
-        return allWalletActive
-    }
+    fun getWalletActive(): LiveData<List<Wallet>> = allWalletActive
 
     fun saveTransaction(transaction: Transaction) {
-        repository.saveTransaction(transaction)
+        viewModelScope.launch {
+            repository.saveTransaction(transaction)
+        }
     }
 
-    fun getAllTransaction(): LiveData<List<Transaction>> {
-        return allTransactionList
-    }
+    fun getAllTransaction(): LiveData<List<Transaction>> = allTransactionList
 
     fun deleteTrans(transaction: Transaction) {
-        repository.deleteTrans(transaction)
+        viewModelScope.launch {
+            repository.deleteTrans(transaction)
+        }
     }
-
 }

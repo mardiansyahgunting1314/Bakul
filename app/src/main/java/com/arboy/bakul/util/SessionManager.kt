@@ -1,7 +1,6 @@
 package com.arboy.bakul.util
 
 import android.content.Context
-import android.text.TextUtils
 import com.arboy.bakul.pojo.User
 import com.google.gson.Gson
 
@@ -32,9 +31,9 @@ object SessionManager {
 
     }
 
-    fun getProfile(context: Context?): User?{
-        val json: String? = context?.let { PreferenceUtil.getPref(it)?.getString("user", null).toString() }
-        if (!TextUtils.isEmpty(json))
+    fun getProfile(context: Context?): User? {
+        val json: String? = context?.let { PreferenceUtil.getPref(it)?.getString("user", null) }
+        if (!json.isNullOrEmpty())
             return gson.fromJson(json, User::class.java)
         else
             return null

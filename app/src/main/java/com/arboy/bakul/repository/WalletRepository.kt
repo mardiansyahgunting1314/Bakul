@@ -6,9 +6,6 @@ import com.arboy.bakul.database.AtomDatabase
 import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.database.Wallet
 import com.arboy.bakul.database.WalletDao
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 class WalletRepository(application: Application) {
 
@@ -25,60 +22,33 @@ class WalletRepository(application: Application) {
         allWalletsWhereStatus = walletDao.getWalletActive("1")
     }
 
-    fun saveWallet(wallet: Wallet) = runBlocking {
-        this.launch(Dispatchers.IO) {
-            walletDao.saveWallet(wallet)
-        }
+    fun getWalletList(): LiveData<List<Wallet>> = allWallets
+
+    fun getWalletActive(): LiveData<List<Wallet>> = allWalletsWhereStatus
+
+    fun getTransactionList(): LiveData<List<Transaction>> = allTransaction
+
+    suspend fun saveWallet(wallet: Wallet) {
+        walletDao.saveWallet(wallet)
     }
 
-    fun deleteWallets(wallet: Wallet) {
-        runBlocking {
-            this.launch(Dispatchers.IO) {
-                walletDao.deleteWallet(wallet)
-            }
-        }
+    suspend fun deleteWallets(wallet: Wallet) {
+        walletDao.deleteWallet(wallet)
     }
 
-    fun updateWalletStatus(status: Int, wallet: Wallet) {
-        runBlocking {
-            this.launch(Dispatchers.IO) {
-                wallet.id?.let { walletDao.updateWalletStatus(status, it) }
-            }
-        }
+    suspend fun updateWalletStatus(status: Int, wallet: Wallet) {
+        wallet.id?.let { walletDao.updateWalletStatus(status, it) }
     }
 
-    fun updateWalletSaldo(saldo: String, wallet: Wallet) {
-        runBlocking {
-            this.launch(Dispatchers.IO) {
-                wallet.id?.let { walletDao.updateWalletSaldo(saldo, it) }
-            }
-        }
+    suspend fun updateWalletSaldo(saldo: String, wallet: Wallet) {
+        wallet.id?.let { walletDao.updateWalletSaldo(saldo, it) }
     }
 
-    fun getWalletList(): LiveData<List<Wallet>> {
-        return allWallets
+    suspend fun saveTransaction(transaction: Transaction) {
+        walletDao.saveTransaction(transaction)
     }
 
-    fun getWalletActive(): LiveData<List<Wallet>> {
-        return allWalletsWhereStatus
+    suspend fun deleteTrans(transaction: Transaction) {
+        walletDao.deleteTrans(transaction)
     }
-
-    fun saveTransaction(transaction: Transaction) = runBlocking {
-        this.launch(Dispatchers.IO) {
-            walletDao.saveTransaction(transaction)
-        }
-    }
-
-    fun getTransactionList(): LiveData<List<Transaction>> {
-        return allTransaction
-    }
-
-    fun deleteTrans(transaction: Transaction) {
-        runBlocking {
-            this.launch(Dispatchers.IO) {
-                walletDao.deleteTrans(transaction)
-            }
-        }
-    }
-
 }

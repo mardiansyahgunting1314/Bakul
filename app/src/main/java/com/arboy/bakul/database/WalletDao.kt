@@ -31,8 +31,8 @@ interface WalletDao {
     fun getAllTransaction(): LiveData<List<Transaction>>
 
     @Query("UPDATE wallet_tb SET saldo=:saldo WHERE id = :id")
-    fun updateWalletSaldo(saldo: String, id: Long)
+    suspend fun updateWalletSaldo(saldo: String, id: Long)
 
     @Query("UPDATE wallet_tb SET status=:status WHERE id = :id")
-    fun updateWalletStatus(status: Int, id: Long)
+    suspend fun updateWalletStatus(status: Int, id: Long)
 }
