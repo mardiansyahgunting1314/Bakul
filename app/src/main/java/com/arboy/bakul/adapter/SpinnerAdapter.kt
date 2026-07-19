@@ -6,9 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
-import android.widget.TextView
 import com.arboy.bakul.R
 import com.arboy.bakul.database.Wallet
+import com.arboy.bakul.databinding.ItemSpinnerBinding
 import java.text.DecimalFormat
 import java.text.NumberFormat
 
@@ -18,47 +18,28 @@ class SpinnerAdapter(val context: Context, var dataSource: List<Wallet>) : BaseA
 
     @SuppressLint("SetTextI18n")
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-
-        val view: View
-        val vh: ItemHolder
+        val binding: ItemSpinnerBinding
         if (convertView == null) {
-            view = inflater.inflate(R.layout.item_spinner, parent, false)
-            vh = ItemHolder(view)
-            view?.tag = vh
+            binding = ItemSpinnerBinding.inflate(inflater, parent, false)
+            binding.root.tag = binding
         } else {
-            view = convertView
-            vh = view.tag as ItemHolder
+            binding = convertView.tag as ItemSpinnerBinding
         }
 
         try {
             val formatter: NumberFormat = DecimalFormat("#,###")
-            val saldoValue: Int? = dataSource.get(position).saldo.toInt()
-            vh.label.text = dataSource.get(position).title +  " Rp. " + formatter.format(saldoValue)
+            val saldoValue: Int? = dataSource[position].saldo.toInt()
+            binding.tvTitle.text = dataSource[position].title + " Rp. " + formatter.format(saldoValue)
         }catch (e: NumberFormatException){
             e.printStackTrace()
         }
 
-        return view
+        return binding.root
     }
 
-    override fun getItem(position: Int): Any? {
-        return dataSource[position];
-    }
+    override fun getItem(position: Int): Any? = dataSource[position]
 
-    override fun getCount(): Int {
-        return dataSource.size;
-    }
+    override fun getCount(): Int = dataSource.size
 
-    override fun getItemId(position: Int): Long {
-        return position.toLong();
-    }
-
-    private class ItemHolder(row: View?) {
-        val label: TextView
-
-        init {
-            label = row?.findViewById(R.id.tvTitle) as TextView
-        }
-    }
-
+    override fun getItemId(position: Int): Long = position.toLong()
 }
