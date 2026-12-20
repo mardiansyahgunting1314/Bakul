@@ -5,4 +5,28 @@
     <string name="pleaseEnterSaldo">Input saldo dulu</string>
     <string name="str_kurang">Saldo Dompet anda tidak cukup</string>
     <string name="str_desc_main">Silahkan lihat detail untuk melihat pengeluaran anda. </string>
+
+    <!-- New features -->
+    <string name="feature_categories">Kategori</string>
+    <string name="feature_search">Cari transaksi…</string>
+    <string name="feature_filter_all">Semua</string>
+    <string name="feature_filter_income">Uang Masuk</string>
+    <string name="feature_filter_expense">Uang Keluar</string>
+    <string name="feature_empty_report">Belum ada transaksi. Mulai catat pemasukan atau pengeluaran pertamamu.</string>
+    <string name="feature_empty_wallet">Belum ada dompet. Tambahkan dompet pertama untuk mulai mencatat.</string>
+    <string name="feature_total_income">Total Masuk</string>
+    <string name="feature_total_expense">Total Keluar</string>
+    <string name="feature_balance">Selisih</string>
+    <string name="feature_edit_transaction">Edit Transaksi</string>
+    <string name="feature_save">Simpan</string>
+    <string name="feature_cancel">Batal</string>
+    <string name="feature_delete_title">Hapus data?</string>
+    <string name="feature_delete_msg">Data yang dihapus tidak bisa dikembalikan.</string>
+    <string name="feature_delete">Hapus</string>
+
+    <string-array name="report_filters">
+        <item>Semua</item>
+        <item>Uang Masuk</item>
+        <item>Uang Keluar</item>
+    </string-array>
 </resources>

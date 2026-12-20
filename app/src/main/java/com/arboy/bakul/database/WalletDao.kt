@@ -27,6 +27,9 @@ interface WalletDao {
     @Insert
     suspend fun saveTransaction(transaction: Transaction)
 
+    @androidx.room.Update
+    suspend fun updateTransaction(transaction: Transaction)
+
     @Query("SELECT * FROM transaction_tb ORDER BY id DESC")
     fun getAllTransaction(): LiveData<List<Transaction>>
 

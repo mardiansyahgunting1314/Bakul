@@ -57,4 +57,10 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
             repository.deleteTrans(transaction)
         }
     }
+
+    fun updateTransaction(transaction: Transaction) {
+        viewModelScope.launch {
+            repository.updateTransaction(transaction)
+        }
+    }
 }

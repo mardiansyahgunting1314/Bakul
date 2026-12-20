@@ -51,4 +51,8 @@ class WalletRepository(application: Application) {
     suspend fun deleteTrans(transaction: Transaction) {
         walletDao.deleteTrans(transaction)
     }
+
+    suspend fun updateTransaction(transaction: Transaction) {
+        walletDao.updateTransaction(transaction)
+    }
 }

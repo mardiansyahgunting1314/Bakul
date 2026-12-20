@@ -8,53 +8,61 @@ import androidx.recyclerview.widget.RecyclerView
 import com.arboy.bakul.R
 import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.databinding.ItemTransactionBinding
-import java.text.DecimalFormat
-import java.text.NumberFormat
+import com.arboy.bakul.util.FinanceUtil
 
-class TransactionAdapter(transaction: transactionEvent) : RecyclerView.Adapter<TransactionAdapter.ViewHolder>() {
+class TransactionAdapter(private val listener: transactionEvent) :
+    RecyclerView.Adapter<TransactionAdapter.ViewHolder>() {
 
-    private var todoList: List<Transaction> = arrayListOf()
-    private var filteredTodoList: List<Transaction> = arrayListOf()
-    private val listener: transactionEvent = transaction
+    private var all: List<Transaction> = emptyList()
+    private var visible: List<Transaction> = emptyList()
+    private var filter: String = "Semua"
+    private var query: String = ""
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemTransactionBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(filteredTodoList[position], listener)
-    }
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) =
+        holder.bind(visible[position], listener)
 
-    override fun getItemCount(): Int = filteredTodoList.size
+    override fun getItemCount(): Int = visible.size
 
     class ViewHolder(private val binding: ItemTransactionBinding) : RecyclerView.ViewHolder(binding.root) {
 
         @SuppressLint("SetTextI18n")
         fun bind(transaction: Transaction, listener: transactionEvent) {
             binding.tvTitleWallet.text = transaction.wallet_type
+            binding.tvDescWallet.text =
+                "${transaction.type} • ${FinanceUtil.formatRupiah(transaction.nominal)} • ${transaction.category}"
+            binding.tvDateTransaction.text = FinanceUtil.formatDate(transaction.createdAt)
 
-            val formatter: NumberFormat = DecimalFormat("#,###")
-            val saldoValue: Int? = transaction.nominal.toInt()
-            binding.tvDescWallet.text = transaction.type + " " + formatter.format(saldoValue) + " " + "(" + transaction.desc + ")"
+            val color = if (transaction.type == "Uang Keluar") R.color.red_bg else R.color.blue_bg
+            binding.tvDescWallet.setTextColor(ContextCompat.getColor(binding.root.context, color))
 
-            if (transaction.type.equals("Uang Keluar")){
-                binding.tvDescWallet.setTextColor(ContextCompat.getColor(binding.root.context, R.color.red_bg))
-            }
-
-            binding.ivDelete.setOnClickListener {
-                listener.onDeleteClicked(transaction)
-            }
+            binding.ivDelete.setOnClickListener { listener.onDeleteClicked(transaction) }
+            binding.root.setOnClickListener { listener.onEditClicked(transaction) }
         }
     }
 
-    fun setAllTransItems(transaction: List<Transaction>) {
-        this.todoList = transaction
-        this.filteredTodoList = transaction
+    fun setAllTransItems(items: List<Transaction>) {
+        all = items
+        applyFilter()
+    }
+
+    fun applyFilter(typeFilter: String = filter, searchQuery: String = query) {
+        filter = typeFilter
+        query = searchQuery.trim()
+        visible = all.filter { trx ->
+            (filter == "Semua" || trx.type == filter) &&
+                (query.isEmpty() || "${trx.wallet_type} ${trx.desc} ${trx.category} ${trx.nominal}"
+                    .contains(query, ignoreCase = true))
+        }
         notifyDataSetChanged()
     }
 
-    interface transactionEvent{
+    interface transactionEvent {
         fun onDeleteClicked(transaction: Transaction)
+        fun onEditClicked(transaction: Transaction)
     }
 }

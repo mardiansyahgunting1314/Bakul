@@ -12,8 +12,8 @@
     app:cardCornerRadius="13dp">
 
     <LinearLayout
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_width="match_parent"
@@ -26,17 +26,18 @@
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardIcon"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
                 app:cardBackgroundColor="@color/blue_bg"
                 app:cardCornerRadius="10dp">
 
                 <ImageView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
                     android:layout_gravity="center"
                     android:src="@drawable/credit_card"
-                    app:tint="@color/white" />
+                    app:tint="@color/white"
+                    tools:ignore="ContentDescription" />
 
             </androidx.cardview.widget.CardView>
 
@@ -54,18 +55,24 @@
                     android:layout_height="wrap_content"
                     android:text="Dompet Utama"
                     android:textColor="@android:color/black"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    />
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvDescWallet"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Masuk: Rp 300.000"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    />
+                    android:text="Uang Masuk • Rp 300.000"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvDateTransaction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/color_black_light"
+                    android:textSize="11sp"
+                    tools:ignore="HardcodedText" />
 
             </LinearLayout>
 
@@ -76,7 +83,8 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_delete"
-                app:tint="@color/red_bg" />
+                app:tint="@color/red_bg"
+                tools:ignore="ContentDescription" />
 
         </RelativeLayout>
 

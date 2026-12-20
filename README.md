@@ -1,8 +1,12 @@
 # Bakul
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74137303/214002016-8ac63101-b0fd-4d91-8767-02baff154457.png" alt="Bakul App Preview" width="700" />
+  <img src="docs/screenshots/01-home.png" alt="Bakul Home Screen" width="320" />
+  <img src="docs/screenshots/03-wallet.png" alt="Bakul Wallet Screen" width="320" />
+  <img src="docs/screenshots/04-report.png" alt="Bakul Report Screen" width="320" />
 </p>
+
+<p align="center"><em>Screenshots taken from the Android emulator (API 37, 1080×2400).</em></p>
 
 <p align="center">
   <strong>A simple personal finance tracker for Android.</strong><br/>
@@ -30,8 +34,14 @@
 ## Features
 
 - **Transaction tracking** — record income and expense transactions quickly.
-- **Wallet management** — create and manage multiple wallets/balances.
-- **Reports & history** — review transaction history and spending summaries.
+- **Transaction categories** — tag each transaction (Makanan, Transportasi, Belanja, Tagihan, Gaji, Hiburan, Lainnya).
+- **Edit transactions** — tap a transaction in the report to correct its amount, type, wallet, category, or note.
+- **Search & filter** — find transactions by keyword and filter by income/expense in the report.
+- **Report summary** — instant totals for income, expense, and net balance.
+- **Transaction dates** — every transaction records the date it was created.
+- **Wallet management** — create, manage, and activate/deactivate multiple wallets/balances.
+- **Safe delete** — confirmation dialog before deleting a wallet or transaction.
+- **Empty states** — helpful hints when no wallets or transactions exist yet.
 - **User session** — simple sign-in/register flow for a personalized experience.
 - **Clean native UI** — built with Android Views and Material components.
 
@@ -101,6 +111,14 @@ JAVA_HOME=$(/usr/libexec/java_home -v 17) ./gradlew assembleDebug
 
 Releases are published on the [GitHub Releases](https://github.com/mardiansyahgunting1314/Bakul/releases) page.  
 Pushing a tag matching `v*` (for example `v1.0.0`) triggers the release workflow, which builds the APK and attaches it to the release automatically.
+
+## Screenshots
+
+All screenshots are captured from the Android emulator with sample data.
+
+| Home | Wallets | Report |
+|---|---|---|
+| ![Home](docs/screenshots/01-home.png) | ![Wallets](docs/screenshots/03-wallet.png) | ![Report](docs/screenshots/04-report.png) |
 
 ## Design & Documentation
 
