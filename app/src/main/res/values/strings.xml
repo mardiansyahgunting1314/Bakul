@@ -1,10 +1,8 @@
 <resources>
     <string name="app_name">Bakul</string>
-    <string name="pleaseEnterTitle">Input nama dompet anda terlebih dahulu</string>
-    <string name="pleaseEnterDesc">Input deskripsi dulu</string>
-    <string name="pleaseEnterSaldo">Input saldo dulu</string>
-    <string name="str_kurang">Saldo Dompet anda tidak cukup</string>
-    <string name="str_desc_main">Silahkan lihat detail untuk melihat pengeluaran anda. </string>
+    <string name="pleaseEnterTitle">Isi nama dompet terlebih dahulu</string>
+    <string name="pleaseEnterSaldo">Isi jumlah terlebih dahulu</string>
+    <string name="str_kurang">Saldo dompet tidak cukup</string>
 
     <!-- New features -->
     <string name="feature_categories">Kategori</string>
@@ -21,12 +19,46 @@
     <string name="feature_save">Simpan</string>
     <string name="feature_cancel">Batal</string>
     <string name="feature_delete_title">Hapus data?</string>
-    <string name="feature_delete_msg">Data yang dihapus tidak bisa dikembalikan.</string>
     <string name="feature_delete">Hapus</string>
 
-    <string-array name="report_filters">
-        <item>Semua</item>
-        <item>Uang Masuk</item>
-        <item>Uang Keluar</item>
-    </string-array>
+    <string name="feature_delete_transaction_msg">Saldo dompet akan disesuaikan. Data yang dihapus tidak bisa dikembalikan.</string>
+    <string name="feature_empty_search">Tidak ada transaksi yang cocok. Coba kata kunci atau filter lain.</string>
+
+    <string name="back">Kembali</string>
+    <string name="app_tagline">Catatan keuangan harianmu</string>
+    <string name="home_total_balance">Total saldo</string>
+    <string name="home_record">Catat transaksi</string>
+    <string name="home_create_wallet">Buat dompet pertama</string>
+    <string name="home_wallets">Dompet</string>
+    <string name="home_report">Laporan</string>
+    <string name="home_recent">Transaksi terbaru</string>
+    <string name="home_see_all">Lihat semua</string>
+    <string name="home_empty_wallet">Selamat datang di Bakul! Buat dompet dulu, misalnya Tunai atau Rekening Bank, lalu mulai catat keuanganmu.</string>
+    <string name="home_empty_transaction">Belum ada transaksi. Catat pemasukan atau pengeluaran pertamamu.</string>
+
+    <string name="wallet_title">Dompet Saya</string>
+    <string name="wallet_add">Tambah dompet</string>
+    <string name="wallet_active">Aktif</string>
+    <string name="wallet_balance">Saldo sekarang</string>
+    <string name="wallet_name">Nama dompet</string>
+    <string name="wallet_name_hint">Contoh: Tunai, Rekening Bank</string>
+    <string name="wallet_desc">Catatan (opsional)</string>
+    <string name="wallet_desc_hint">Contoh: Untuk belanja harian</string>
+    <string name="wallet_start_balance">Saldo awal</string>
+    <string name="wallet_save">Simpan dompet</string>
+    <string name="wallet_delete_msg">Dompet dan saldonya akan dihapus. Riwayat transaksinya tetap ada di laporan.</string>
+
+    <string name="trx_new">Catat Transaksi</string>
+    <string name="trx_amount">Jumlah (Rp)</string>
+    <string name="trx_wallet">Dompet</string>
+    <string name="trx_note">Catatan (opsional)</string>
+    <string name="trx_note_hint">Contoh: Makan siang</string>
+    <string name="trx_save">Simpan transaksi</string>
+    <string name="trx_pick_wallet">Belum ada dompet aktif. Aktifkan atau tambah dompet dulu.</string>
+    <string name="trx_saved">Transaksi tersimpan</string>
+    <string name="trx_saved_desc">Saldo dompet dan laporan sudah diperbarui.</string>
+    <string name="trx_date">Tanggal</string>
+    <string name="trx_type">Jenis</string>
+    <string name="trx_value">Jumlah</string>
+    <string name="trx_done">Selesai</string>
 </resources>

@@ -9,7 +9,7 @@
 <p align="center"><em>Screenshots taken from the Android emulator (API 37, 1080×2400).</em></p>
 
 <p align="center">
-  <strong>A simple personal finance tracker for Android.</strong><br/>
+  <strong>A simple, offline personal finance tracker for Android.</strong><br/>
   Record income and expenses, manage wallets, and review your transaction history in one place.
 </p>
 
@@ -42,7 +42,9 @@
 - **Wallet management** — create, manage, and activate/deactivate multiple wallets/balances.
 - **Safe delete** — confirmation dialog before deleting a wallet or transaction.
 - **Empty states** — helpful hints when no wallets or transactions exist yet.
-- **User session** — simple sign-in/register flow for a personalized experience.
+- **No account needed** — the app opens straight to your balance, and all data stays on the device.
+- **Balances that stay correct** — editing or deleting a transaction updates the wallet balance.
+- **Recent transactions** — the latest entries are one tap away on the home screen.
 - **Clean native UI** — built with Android Views and Material components.
 
 ## Download
@@ -68,13 +70,11 @@ Get the latest installable APK from the **[Releases](https://github.com/mardians
 
 ```text
 app/src/main/java/com/arboy/bakul/
-├── activity/      # Screens (Splash, Auth, Main, Wallet, Transaction, Report)
+├── activity/      # Screens (Splash, Main, Wallet, Transaction, Report)
 ├── adapter/       # RecyclerView adapters
 ├── database/      # Room database, DAO, entities
-├── model/         # Domain models
-├── pojo/          # POJO/data holders
 ├── repository/    # Data repositories
-├── util/          # Utilities (session, preferences, constants)
+├── util/          # Utilities (currency formatting, preferences, constants)
 └── viewmodel/     # ViewModels
 ```
 

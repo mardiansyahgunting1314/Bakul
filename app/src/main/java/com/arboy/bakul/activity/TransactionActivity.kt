@@ -1,179 +1,132 @@
 package com.arboy.bakul.activity
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.AdapterView
-import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.ArrayAdapter
-import androidx.lifecycle.Observer
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.ViewModelProvider
 import com.arboy.bakul.R
 import com.arboy.bakul.adapter.SpinnerAdapter
 import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.database.Wallet
 import com.arboy.bakul.databinding.ActivityTransactionBinding
-import com.arboy.bakul.util.PreferenceUtil
+import com.arboy.bakul.util.AppConstant
+import com.arboy.bakul.util.FinanceUtil
+import com.arboy.bakul.util.ThousandsTextWatcher
 import com.arboy.bakul.viewmodel.WalletViewModel
 
 class TransactionActivity : BaseActivity() {
 
     private lateinit var walletViewModel: WalletViewModel
     private lateinit var binding: ActivityTransactionBinding
-    private var type: String? = null
-    private var wallet_type: String? = null
-    private var wallet_id: Long? = null
-    private var wallet_saldo: String? = null
-    private var saldo: String? = null
-    private var category: String = "Lainnya"
-    private var editingTransaction: Transaction? = null
-    lateinit var wallet: Wallet
+    private var editing: Transaction? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTransactionBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBars(binding.root, binding.toolbar.root)
 
-        transparentStatusBar()
-        walletViewModel = ViewModelProvider(this).get(WalletViewModel::class.java)
-        editingTransaction = intent.getParcelableExtra("transaction")
-        initView()
-    }
+        walletViewModel = ViewModelProvider(this)[WalletViewModel::class.java]
+        editing = IntentCompat.getParcelableExtra(
+            intent, AppConstant.EXTRA_TRANSACTION, Transaction::class.java
+        )
 
-    @SuppressLint("SetTextI18n")
-    private fun initView() {
-        binding.ivOut.setImageDrawable(getBackground(R.drawable.send))
-        binding.ivWallet.setImageDrawable(getBackground(R.drawable.credit_card))
-        binding.ivDesc.setImageDrawable(getBackground(R.drawable.credit_card))
-        binding.toolbar.tvTitle.text =
-            if (editingTransaction == null) "Transaksi Baru" else getString(R.string.feature_edit_transaction)
-
-        val types = arrayOf("Uang Masuk", "Uang Keluar")
-        binding.tvText02.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, types)
-
-        val categories = arrayOf("Lainnya", "Makanan", "Transportasi", "Belanja", "Tagihan", "Gaji", "Hiburan")
-        binding.spCategory.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, categories)
-
-        binding.tvText02.onItemSelectedListener = object : OnItemSelectedListener {
-            override fun onItemSelected(a: AdapterView<*>, v: View?, i: Int, l: Long) {
-                type = a.selectedItem as String?
-            }
-            override fun onNothingSelected(a: AdapterView<*>?) {}
-        }
-
-        binding.spCategory.onItemSelectedListener = object : OnItemSelectedListener {
-            override fun onItemSelected(a: AdapterView<*>, v: View?, i: Int, l: Long) {
-                category = a.selectedItem as String? ?: "Lainnya"
-            }
-            override fun onNothingSelected(a: AdapterView<*>?) {}
-        }
-
-        walletViewModel.getWalletActive().observe(this, Observer { wallets ->
-            binding.tvText06.adapter = SpinnerAdapter(this, wallets)
-            editingTransaction?.let { trx ->
-                binding.tvTitleSuccess.setText(trx.nominal)
-                binding.tvText09.setText(trx.desc)
-                binding.tvText02.setSelection(types.indexOf(trx.type).coerceAtLeast(0))
-                binding.spCategory.setSelection(categories.indexOf(trx.category).coerceAtLeast(0))
-                wallets.indexOfFirst { it.title == trx.wallet_type }.takeIf { it >= 0 }?.let {
-                    binding.tvText06.setSelection(it)
-                }
-            }
-        })
-
-        binding.tvText06.onItemSelectedListener = object : OnItemSelectedListener {
-            override fun onItemSelected(a: AdapterView<*>, v: View?, i: Int, l: Long) {
-                wallet = a.selectedItem as Wallet
-                wallet_type = wallet.title
-                wallet_id = wallet.id
-                wallet_saldo = wallet.saldo
-            }
-            override fun onNothingSelected(a: AdapterView<*>?) {}
-        }
-
+        binding.toolbar.tvTitle.setText(
+            if (editing == null) R.string.trx_new else R.string.feature_edit_transaction
+        )
         binding.toolbar.ivBack.setOnClickListener { finish() }
-        binding.btnSendTrans.setOnClickListener {
-            if (editingTransaction == null) saveTransaction() else updateTransaction()
-        }
+        binding.spCategory.adapter = ArrayAdapter(this, R.layout.item_spinner, CATEGORIES)
+        ThousandsTextWatcher.attachTo(binding.etAmount)
+        binding.btnSendTrans.setOnClickListener { save() }
+
+        // After rotation the views restore what the user had already changed.
+        if (savedInstanceState == null) editing?.let(::fillForm)
+        observeWallets()
     }
 
-    private fun saveTransaction() {
-        if (!validateFields()) return
-        saldo = binding.tvTitleSuccess.text.toString()
-        val amount = saldo!!.toInt()
+    private fun fillForm(transaction: Transaction) {
+        binding.tgType.check(
+            if (transaction.type == AppConstant.TYPE_INCOME) R.id.btnIncome else R.id.btnExpense
+        )
+        binding.etAmount.setText(transaction.nominal)
+        binding.etNote.setText(transaction.desc)
+        binding.spCategory.setSelection(CATEGORIES.indexOf(transaction.category).coerceAtLeast(0))
+    }
 
-        if (type == "Uang Masuk") {
-            walletViewModel.udpateWalletSaldo((wallet_saldo!!.toInt() + amount).toString(), wallet)
-            addPreference(PreferenceUtil.UANG_MASUK, amount)
-            addPreference(PreferenceUtil.SALDO, amount)
-        } else {
-            if (amount > wallet_saldo!!.toInt()) {
-                binding.tvTitleSuccess.error = getString(R.string.str_kurang)
-                return
+    private fun observeWallets() {
+        walletViewModel.getAllTodoList().observe(this) { wallets ->
+            val original = editing
+            val selectedId = (binding.spWallet.selectedItem as? Wallet)?.id ?: original?.wallet_id
+
+            if (original != null && wallets.none { it.id == original.wallet_id }) {
+                // Its wallet was deleted: keep the name as a record, without touching other wallets.
+                binding.spWallet.adapter = SpinnerAdapter(
+                    this, listOf(Wallet(null, original.wallet_type, "", "", 0))
+                )
+                binding.spWallet.isEnabled = false
+                return@observe
             }
-            walletViewModel.udpateWalletSaldo((wallet_saldo!!.toInt() - amount).toString(), wallet)
-            addPreference(PreferenceUtil.UANG_KELUAR, amount)
-            addPreference(PreferenceUtil.SALDO, -amount)
+
+            val choices = wallets.filter { it.status == 1 || it.id == original?.wallet_id }
+            binding.spWallet.adapter = SpinnerAdapter(this, choices)
+            binding.spWallet.setSelection(choices.indexOfFirst { it.id == selectedId }.coerceAtLeast(0))
+        }
+    }
+
+    private fun save() {
+        val amount = FinanceUtil.parseAmount(binding.etAmount.text.toString())
+        if (amount == 0L) {
+            showAmountError(R.string.pleaseEnterSaldo)
+            return
+        }
+        val wallet = binding.spWallet.selectedItem as? Wallet
+        if (wallet == null) {
+            showToast(getString(R.string.trx_pick_wallet))
+            return
         }
 
-        walletViewModel.saveTransaction(
-            Transaction(
-                id = null,
-                nominal = saldo!!,
-                type = type.toString(),
-                wallet_type = wallet_type.toString(),
-                desc = binding.tvText09.text.toString(),
-                category = category
-            )
+        val old = editing
+        val transaction = Transaction(
+            id = old?.id,
+            nominal = amount.toString(),
+            type = if (binding.tgType.checkedButtonId == R.id.btnIncome) AppConstant.TYPE_INCOME
+            else AppConstant.TYPE_EXPENSE,
+            wallet_type = wallet.title,
+            desc = binding.etNote.text.toString().trim(),
+            category = binding.spCategory.selectedItem as String,
+            createdAt = old?.createdAt ?: System.currentTimeMillis(),
+            wallet_id = wallet.id
         )
-        goToSuccess()
+
+        binding.btnSendTrans.isEnabled = false
+        walletViewModel.saveTransaction(old, transaction) { saved ->
+            if (saved) {
+                showSuccess(transaction)
+            } else {
+                binding.btnSendTrans.isEnabled = true
+                showAmountError(R.string.str_kurang)
+            }
+        }
     }
 
-    private fun updateTransaction() {
-        val trx = editingTransaction ?: return
-        if (!validateFields()) return
-        saldo = binding.tvTitleSuccess.text.toString()
-        walletViewModel.updateTransaction(
-            trx.copy(
-                nominal = saldo!!,
-                type = type.toString(),
-                wallet_type = wallet_type.toString(),
-                desc = binding.tvText09.text.toString(),
-                category = category
-            )
+    private fun showAmountError(message: Int) {
+        binding.etAmount.error = getString(message)
+        binding.etAmount.requestFocus()
+    }
+
+    private fun showSuccess(transaction: Transaction) {
+        startActivity(
+            Intent(this, SuccessTransactionActivity::class.java)
+                .putExtra(AppConstant.EXTRA_TYPE, transaction.type)
+                .putExtra(AppConstant.EXTRA_AMOUNT, transaction.nominal)
+                .putExtra(AppConstant.EXTRA_DATE, transaction.createdAt)
         )
-        goToSuccess()
-    }
-
-    private fun addPreference(key: String, delta: Int) {
-        val current = PreferenceUtil.getPref(applicationContext)?.getInt(key, 0) ?: 0
-        PreferenceUtil.getEditor(applicationContext)?.putInt(key, current + delta)?.commit()
-    }
-
-    private fun goToSuccess() {
-        val intent = Intent(applicationContext, SuccessTransactionActivity::class.java)
-        intent.putExtra("type", type)
-        intent.putExtra("saldo", saldo)
-        startActivity(intent)
         finish()
     }
 
-    private fun validateFields(): Boolean {
-        if (binding.tvTitleSuccess.text.isNullOrEmpty()) {
-            binding.tvTitleSuccess.error = getString(R.string.pleaseEnterSaldo)
-            binding.tvTitleSuccess.requestFocus()
-            return false
-        }
-        if (binding.tvTitleSuccess.text.toString() == "0") {
-            binding.tvTitleSuccess.error = getString(R.string.pleaseEnterSaldo)
-            binding.tvTitleSuccess.requestFocus()
-            return false
-        }
-        if (wallet_saldo == null || wallet_type.isNullOrEmpty()) {
-            showToast("Pilih dompet terlebih dahulu")
-            return false
-        }
-        return true
+    private companion object {
+        val CATEGORIES =
+            listOf("Lainnya", "Makanan", "Transportasi", "Belanja", "Tagihan", "Gaji", "Hiburan")
     }
 }

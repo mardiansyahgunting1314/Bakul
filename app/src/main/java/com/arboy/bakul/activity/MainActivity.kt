@@ -1,82 +1,81 @@
 package com.arboy.bakul.activity
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
+import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.arboy.bakul.R
+import com.arboy.bakul.adapter.TransactionAdapter
+import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.databinding.ActivityMainBinding
-import com.arboy.bakul.pojo.User
 import com.arboy.bakul.util.AppConstant
-import com.arboy.bakul.util.PreferenceUtil
-import com.arboy.bakul.util.SessionManager
-import java.text.DecimalFormat
-import java.text.NumberFormat
+import com.arboy.bakul.util.FinanceUtil
+import com.arboy.bakul.viewmodel.WalletViewModel
 
-class MainActivity : BaseActivity(), View.OnClickListener {
+class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private var hasWallet = true
+    private var hasTransaction = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBars(binding.root, binding.header)
 
-        transparentStatusBar()
-        initView()
-    }
+        val adapter = TransactionAdapter(onEdit = ::openTransaction)
+        binding.rvRecent.layoutManager = LinearLayoutManager(this)
+        binding.rvRecent.adapter = adapter
 
-    private fun initView(){
-        binding.ivAvatar.setImageDrawable(getBackground(R.drawable.avatar))
-        binding.ivQrCode.setImageDrawable(getBackground(R.drawable.qr_code))
-        binding.ivTrans.setImageDrawable(getBackground(R.drawable.send))
-        binding.ivWallet.setImageDrawable(getBackground(R.drawable.credit_card))
-        binding.ivReport.setImageDrawable(getBackground(R.drawable.grafik))
+        binding.btnRecord.setOnClickListener {
+            open(if (hasWallet) TransactionActivity::class.java else AddWalletActivity::class.java)
+        }
+        binding.llWallet.setOnClickListener { open(WalletActivity::class.java) }
+        binding.llReport.setOnClickListener { open(ReportActivity::class.java) }
+        binding.tvSeeAll.setOnClickListener { open(ReportActivity::class.java) }
 
-        binding.ivQrCode.setOnClickListener(this)
-        binding.llTransaction.setOnClickListener(this)
-        binding.llWallet.setOnClickListener(this)
-        binding.llReport.setOnClickListener(this)
-        binding.tvDetailDesc.setOnClickListener(this)
-
-        val saldoValue: Int? = PreferenceUtil.getPref(this)?.getInt(PreferenceUtil.SALDO, 0)
-        if (saldoValue == 0){
-            PreferenceUtil.getEditor(application)?.putInt(PreferenceUtil.SALDO, AppConstant.SALDO_MASUK)?.commit()
+        val viewModel = ViewModelProvider(this)[WalletViewModel::class.java]
+        viewModel.getAllTodoList().observe(this) { wallets ->
+            val balance = wallets.sumOf { FinanceUtil.parseAmount(it.saldo) }
+            binding.tvBalance.text = FinanceUtil.formatRupiah(balance)
+            hasWallet = wallets.isNotEmpty()
+            updateEmptyState()
+        }
+        viewModel.getAllTransaction().observe(this) { transactions ->
+            binding.tvSumIncome.text = totalOf(transactions, AppConstant.TYPE_INCOME)
+            binding.tvSumOutcome.text = totalOf(transactions, AppConstant.TYPE_EXPENSE)
+            adapter.setItems(transactions.take(RECENT_COUNT))
+            hasTransaction = transactions.isNotEmpty()
+            updateEmptyState()
         }
     }
 
-    @SuppressLint("SetTextI18n")
-    override fun onResume() {
-        super.onResume()
+    private fun totalOf(transactions: List<Transaction>, type: String): String =
+        FinanceUtil.formatRupiah(
+            transactions.filter { it.type == type }.sumOf { FinanceUtil.parseAmount(it.nominal) }
+        )
 
-        val saldoValue: Int? = PreferenceUtil.getPref(this)?.getInt(PreferenceUtil.SALDO, 0)
-        if (saldoValue == 0){
-            PreferenceUtil.getEditor(application)?.putInt(PreferenceUtil.SALDO, AppConstant.SALDO_MASUK)?.commit()
-        }
-
-        val formatter: NumberFormat = DecimalFormat("#,###")
-
-        val uangMasuk: Int? = PreferenceUtil.getPref(this)?.getInt(PreferenceUtil.UANG_MASUK, 0)
-        val uangKeluar: Int? = PreferenceUtil.getPref(this)?.getInt(PreferenceUtil.UANG_KELUAR, 0)
-        binding.tvSumIncome.text = "Rp. " + formatter.format(uangMasuk)
-        binding.tvSumOutcome.text = "Rp. " + formatter.format(uangKeluar)
-
-        binding.tvTitleSucces.text = "Rp. " + formatter.format(saldoValue)
-
-        if (SessionManager.getProfile(application) == null) return
-        val own: User? = SessionManager.getProfile(application)
-        if (own != null) {
-            binding.tvDescPengeluaran.text = " Hallo, " + own.fullname + " " + getString(R.string.str_desc_main)
-        }
+    private fun updateEmptyState() {
+        binding.btnRecord.setText(if (hasWallet) R.string.home_record else R.string.home_create_wallet)
+        binding.tvEmptyHome.setText(
+            if (hasWallet) R.string.home_empty_transaction else R.string.home_empty_wallet
+        )
+        binding.tvEmptyHome.isVisible = !hasTransaction
+        binding.tvSeeAll.isVisible = hasTransaction
     }
 
-    override fun onClick(p0: View?) {
-        when (p0) {
-            binding.ivQrCode -> startActivity(Intent(this, QrCodeActivity::class.java))
-            binding.llTransaction -> startActivity(Intent(this, TransactionActivity::class.java))
-            binding.llWallet -> startActivity(Intent(this, WalletActivity::class.java))
-            binding.llReport -> startActivity(Intent(this, ReportActivity::class.java))
-            binding.tvDetailDesc -> startActivity(Intent(this, ReportActivity::class.java))
-        }
+    private fun open(screen: Class<*>) = startActivity(Intent(this, screen))
+
+    private fun openTransaction(transaction: Transaction) {
+        startActivity(
+            Intent(this, TransactionActivity::class.java)
+                .putExtra(AppConstant.EXTRA_TRANSACTION, transaction)
+        )
+    }
+
+    private companion object {
+        const val RECENT_COUNT = 5
     }
 }

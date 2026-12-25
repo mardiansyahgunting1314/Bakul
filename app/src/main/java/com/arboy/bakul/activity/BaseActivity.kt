@@ -1,23 +1,35 @@
 package com.arboy.bakul.activity
 
-import android.graphics.drawable.Drawable
-import android.view.WindowManager
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 
 open class BaseActivity : AppCompatActivity() {
 
-    @Suppress("DEPRECATION")
-    open fun transparentStatusBar(){
-        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+    /**
+     * Android 15+ draws the app behind the system bars. Keep [top] clear of the status bar and
+     * the whole [root] clear of the navigation bar and the keyboard.
+     */
+    protected fun applySystemBars(root: View, top: View) {
+        val topPadding = top.paddingTop
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            top.updatePadding(top = topPadding + bars.top)
+            root.updatePadding(
+                left = bars.left,
+                right = bars.right,
+                bottom = maxOf(bars.bottom, keyboard.bottom)
+            )
+            WindowInsetsCompat.CONSUMED
+        }
     }
 
-    open fun getBackground(drawable: Int): Drawable? {
-        return ContextCompat.getDrawable(this, drawable)
-    }
-
-    open fun showToast(message: String) = Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-
+    protected fun showToast(message: String) =
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
 }

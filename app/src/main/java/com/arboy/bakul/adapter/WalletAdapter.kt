@@ -3,73 +3,50 @@ package com.arboy.bakul.adapter
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.arboy.bakul.database.Wallet
 import com.arboy.bakul.databinding.ItemWalletBinding
-import java.text.DecimalFormat
-import java.text.NumberFormat
+import com.arboy.bakul.util.FinanceUtil
 
-class WalletAdapter(walletEvents: walletEvents) : RecyclerView.Adapter<WalletAdapter.ViewHolder>() {
+class WalletAdapter(private val listener: walletEvents) :
+    RecyclerView.Adapter<WalletAdapter.ViewHolder>() {
 
-    private var todoList: List<Wallet> = arrayListOf()
-    private var filteredTodoList: List<Wallet> = arrayListOf()
-    private val listener: walletEvents = walletEvents
+    private var wallets: List<Wallet> = emptyList()
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemWalletBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return ViewHolder(binding)
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder =
+        ViewHolder(ItemWalletBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(filteredTodoList[position], listener)
-    }
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) =
+        holder.bind(wallets[position], listener)
 
-    override fun getItemCount(): Int = filteredTodoList.size
+    override fun getItemCount(): Int = wallets.size
 
     class ViewHolder(private val binding: ItemWalletBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        @SuppressLint("SetTextI18n")
         fun bind(wallet: Wallet, listener: walletEvents) {
             binding.tvTitleWallet.text = wallet.title
             binding.tvDescWallet.text = wallet.desc
+            binding.tvDescWallet.isVisible = wallet.desc.isNotBlank()
+            binding.tvSumWallet.text = FinanceUtil.formatRupiah(wallet.saldo)
+            binding.ivMenu.setOnClickListener { listener.onMenuClicked(wallet) }
 
-            try {
-                val formatter: NumberFormat = DecimalFormat("#,###")
-                val saldoValue: Int? = wallet.saldo.toInt()
-                binding.tvSumWallet.text = "Rp. " + formatter.format(saldoValue)
-            }catch (e: NumberFormatException){
-                e.printStackTrace()
+            // Views are reused: detach the previous wallet's listener before changing the switch.
+            binding.swWallet.setOnCheckedChangeListener(null)
+            binding.swWallet.isChecked = wallet.status == 1
+            binding.swWallet.setOnCheckedChangeListener { _, isChecked ->
+                listener.onSwitchClicked(wallet, isChecked)
             }
-
-            binding.ivMenu.setOnClickListener {
-                listener.onMenuClicked(wallet)
-            }
-
-            if (wallet.status == 1){
-                binding.swWallet.isChecked = true
-            }else{
-                binding.swWallet.isChecked = false
-            }
-
-            binding.swWallet.setOnCheckedChangeListener({ buttonView, isChecked ->
-                if (isChecked){
-                    binding.swWallet.isChecked = true
-                    listener.onSwitchClicked(wallet, true)
-                }else{
-                    binding.swWallet.isChecked = false
-                    listener.onSwitchClicked(wallet, false)
-                }
-            })
         }
     }
 
-    fun setAllTodoItems(todoItems: List<Wallet>) {
-        this.todoList = todoItems
-        this.filteredTodoList = todoItems
+    @SuppressLint("NotifyDataSetChanged")
+    fun setAllTodoItems(items: List<Wallet>) {
+        wallets = items
         notifyDataSetChanged()
     }
 
-    interface walletEvents{
+    interface walletEvents {
         fun onMenuClicked(wallet: Wallet)
         fun onSwitchClicked(wallet: Wallet, ischeck: Boolean)
     }

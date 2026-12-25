@@ -1,289 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_grey_bg"
+    android:orientation="vertical"
     tools:context=".activity.TransactionActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
-        android:background="@color/white">
-
-        <include
-            android:id="@+id/toolbar"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="30dp"
-            layout="@layout/toolbar_view"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_view" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/constraint"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <EditText
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="20dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:id="@+id/tvTitleSuccess"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:hint="Rp."
-                android:textColorHint="@color/black"
-                android:background="@null"
-                android:inputType="number"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:textColor="@android:color/black"
-                android:textSize="45sp"
-                android:textStyle="bold"
-                tools:ignore="Autofill,HardcodedText" />
-
-            <View
-                android:id="@+id/view"
-                app:layout_constraintTop_toBottomOf="@id/tvTitleSuccess"
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/tgType"
                 android:layout_width="match_parent"
-                android:layout_marginStart="60dp"
-                android:layout_marginEnd="60dp"
-                android:layout_height="2dp"
-                android:layout_marginTop="6dp"
-                android:background="@color/color_black_text"/>
+                android:layout_height="wrap_content"
+                app:checkedButton="@id/btnExpense"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExpense"
+                    style="@style/ChoiceButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/feature_filter_expense" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnIncome"
+                    style="@style/ChoiceButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/feature_filter_income" />
+
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <TextView
-                android:layout_marginTop="30dp"
-                app:layout_constraintTop_toBottomOf="@id/view"
-                android:id="@+id/tvTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pengeluaran Detail"
-                android:layout_marginStart="20dp"
-                android:textColor="@android:color/black"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:ignore="HardcodedText" />
+                style="@style/FormLabel"
+                android:labelFor="@+id/etAmount"
+                android:text="@string/trx_amount" />
 
-            <androidx.cardview.widget.CardView
-                app:layout_constraintTop_toBottomOf="@id/tvTitle"
-                android:layout_marginTop="17dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
+            <EditText
+                android:id="@+id/etAmount"
+                style="@style/FormField"
+                android:hint="0"
+                android:digits="0123456789."
+                android:fontFamily="@font/nunito_bold"
+                android:inputType="number"
+                android:minHeight="68dp"
+                android:textSize="28sp"
+                android:importantForAutofill="no"
+                tools:targetApi="o" />
+
+            <TextView
+                style="@style/FormLabel"
+                android:text="@string/feature_categories" />
+
+            <Spinner
+                android:id="@+id/spCategory"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="10dp"
-                app:cardUseCompatPadding="true"
-                app:cardBackgroundColor="@color/white">
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_spinner"
+                android:spinnerMode="dropdown" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp"
-                    android:paddingTop="30dp"
-                    android:paddingBottom="30dp">
+            <TextView
+                style="@style/FormLabel"
+                android:text="@string/trx_wallet" />
 
-                    <ImageView
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        android:id="@+id/ivOut"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        app:tint="@color/blue_bg"
-                        tools:ignore="ContentDescription" />
+            <Spinner
+                android:id="@+id/spWallet"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_spinner"
+                android:spinnerMode="dropdown" />
 
-                    <TextView
-                        android:id="@+id/tvText01"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintTop_toTopOf="parent"
-                        android:text="Tipe Pengeluaran"
-                        android:layout_marginStart="14dp"
-                        app:layout_constraintStart_toEndOf="@id/ivOut"
-                        android:textColor="@android:color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        tools:ignore="HardcodedText" />
+            <TextView
+                style="@style/FormLabel"
+                android:labelFor="@+id/etNote"
+                android:text="@string/trx_note" />
 
-                    <Spinner
-                        android:id="@+id/tvText02"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintTop_toBottomOf="@id/tvText01"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginTop="5dp"
-                        android:spinnerMode="dropdown"
-                        app:layout_constraintStart_toEndOf="@id/ivOut"
-                        android:textSize="16sp"
-                        android:textStyle="bold"/>
+            <EditText
+                android:id="@+id/etNote"
+                style="@style/FormField"
+                android:hint="@string/trx_note_hint"
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no"
+                tools:targetApi="o" />
 
-                    <TextView
-                        android:id="@+id/tvCategoryLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginTop="14dp"
-                        android:text="@string/feature_categories"
-                        android:textColor="@android:color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        app:layout_constraintStart_toEndOf="@id/ivOut"
-                        app:layout_constraintTop_toBottomOf="@id/tvText02"
-                        tools:ignore="HardcodedText" />
-
-                    <Spinner
-                        android:id="@+id/spCategory"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginTop="5dp"
-                        android:spinnerMode="dropdown"
-                        app:layout_constraintStart_toEndOf="@id/ivOut"
-                        app:layout_constraintTop_toBottomOf="@id/tvCategoryLabel"
-                        tools:ignore="HardcodedText" />
-
-                    <View
-                        android:id="@+id/view2"
-                        android:layout_marginTop="12dp"
-                        app:layout_constraintTop_toBottomOf="@id/spCategory"
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginStart="40dp"
-                        android:layout_marginEnd="20dp"
-                        android:background="@color/color_grey" />
-
-                    <ImageView
-                        android:layout_marginTop="15dp"
-                        app:layout_constraintTop_toBottomOf="@id/view2"
-                        app:layout_constraintStart_toStartOf="parent"
-                        android:id="@+id/ivWallet"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        app:tint="@color/blue_bg"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_marginTop="15dp"
-                        android:id="@+id/tvText05"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintTop_toBottomOf="@id/view2"
-                        android:text="Dompet"
-                        android:layout_marginStart="14dp"
-                        app:layout_constraintStart_toEndOf="@id/ivWallet"
-                        android:textColor="@android:color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        tools:ignore="HardcodedText" />
-
-                    <Spinner
-                        android:id="@+id/tvText06"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintTop_toBottomOf="@id/tvText05"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginTop="5dp"
-                        android:spinnerMode="dropdown"
-                        app:layout_constraintStart_toEndOf="@id/ivOut"
-                        android:textSize="16sp"
-                        android:textStyle="bold"/>
-
-                    <View
-                        android:id="@+id/view3"
-                        android:layout_marginTop="12dp"
-                        app:layout_constraintTop_toBottomOf="@id/tvText06"
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginStart="40dp"
-                        android:layout_marginEnd="20dp"
-                        android:background="@color/color_grey" />
-
-                    <ImageView
-                        android:layout_marginTop="15dp"
-                        app:layout_constraintTop_toBottomOf="@id/view3"
-                        app:layout_constraintStart_toStartOf="parent"
-                        android:id="@+id/ivDesc"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        app:tint="@color/blue_bg"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_marginTop="15dp"
-                        android:id="@+id/tvText08"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintTop_toBottomOf="@id/view3"
-                        android:text="Deskripsi (Opsional)"
-                        android:layout_marginStart="14dp"
-                        app:layout_constraintStart_toEndOf="@id/ivWallet"
-                        android:textColor="@android:color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        tools:ignore="HardcodedText" />
-
-                    <EditText
-                        android:id="@+id/tvText09"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintTop_toBottomOf="@id/tvText08"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginTop="5dp"
-                        app:layout_constraintStart_toEndOf="@id/ivOut"
-                        android:textSize="16sp"
-                        android:hint="Tidak ada deskripsi"
-                        tools:ignore="Autofill,HardcodedText,TextFields" />
-
-                    <View
-                        android:id="@+id/view4"
-                        android:layout_marginTop="12dp"
-                        app:layout_constraintTop_toBottomOf="@id/tvText09"
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginStart="40dp"
-                        android:layout_marginEnd="20dp"
-                        android:background="@color/color_grey" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-            </androidx.cardview.widget.CardView>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSendTrans"
-        app:layout_constraintBottom_toBottomOf="parent"
+        style="@style/PrimaryButton"
         android:layout_width="match_parent"
-        android:layout_height="65dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:backgroundTint="@color/blue_bg"
-        android:layout_marginBottom="30dp"
-        android:text="Kirim"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        android:textColor="@color/white"
-        android:background="@drawable/bg_rounded_button"
-        tools:ignore="HardcodedText" />
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/trx_save" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

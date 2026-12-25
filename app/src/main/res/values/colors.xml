@@ -9,17 +9,16 @@
     <color name="white">#FFFFFFFF</color>
 
 
-    <color name="white_blur">#D0ECE4E4</color>
-    <color name="colorPrimary">#373737</color>
-    <color name="colorPrimaryDark">#282828</color>
+    <color name="colorPrimary">#2279D6</color>
+    <color name="colorPrimaryDark">#1B62B3</color>
     <color name="colorAccent">#2279D6</color>
 
-    <color name="blue_bg_old">#4a69bd</color>
     <color name="blue_bg">#2279D6</color>
     <color name="color_black_text">#333333</color>
-    <color name="color_black_light">#A9333333</color>
-    <color name="color_grey">#eee</color>
-    <color name="red_bg">#ff3838</color>
+    <color name="color_black_hint">#757575</color>
+    <color name="green_income">#1B7F4B</color>
+    <color name="green_soft">#E3F4EB</color>
+    <color name="red_bg">#D32F2F</color>
     <color name="color_grey_bg">#F2F1F4</color>
     <color name="color_grey_selectornav">#CDD2E0</color>
 

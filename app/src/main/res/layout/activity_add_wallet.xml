@@ -1,96 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/color_grey_bg"
+    android:orientation="vertical"
     tools:context=".activity.AddWalletActivity">
 
-    <TextView
-        android:id="@+id/tvDescRegister"
-        android:layout_marginTop="50dp"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:layout_marginStart="30dp"
-        android:layout_marginEnd="30dp"
-        android:text="Tambah Dompet Barumu Disini..."
-        android:textSize="26sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:textColor="@color/black"
-        tools:ignore="HardcodedText" />
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_view" />
 
-    <EditText
-        android:id="@+id/etTitle"
-        android:layout_marginTop="70dp"
-        app:layout_constraintTop_toBottomOf="@id/tvDescRegister"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:hint="Nama Dompet"
-        android:paddingStart="35dp"
-        android:textColorHint="@color/color_black_text"
-        android:background="@drawable/button_state_bg"
-        tools:ignore="Autofill, HardcodedText,RtlSymmetry,TextField"/>
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <EditText
-        android:id="@+id/etDesc"
-        android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/etTitle"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:inputType="textMultiLine"
-        android:hint="Deskripsi Dompet"
-        android:paddingStart="35dp"
-        android:textColorHint="@color/color_black_text"
-        android:background="@drawable/button_state_bg"
-        tools:ignore="Autofill, HardcodedText,RtlSymmetry"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    <EditText
-        android:id="@+id/etSaldo"
-        android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/etDesc"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:inputType="number"
-        android:hint="Saldo anda"
-        android:paddingStart="35dp"
-        android:textColorHint="@color/color_black_text"
-        android:background="@drawable/button_state_bg"
-        tools:ignore="Autofill, HardcodedText,RtlSymmetry"/>
+            <TextView
+                style="@style/FormLabel"
+                android:labelFor="@+id/etTitle"
+                android:text="@string/wallet_name" />
 
-    <Button
+            <EditText
+                android:id="@+id/etTitle"
+                style="@style/FormField"
+                android:hint="@string/wallet_name_hint"
+                android:inputType="textCapSentences"
+                android:maxLength="30"
+                android:importantForAutofill="no"
+                tools:targetApi="o" />
+
+            <TextView
+                style="@style/FormLabel"
+                android:labelFor="@+id/etDesc"
+                android:text="@string/wallet_desc" />
+
+            <EditText
+                android:id="@+id/etDesc"
+                style="@style/FormField"
+                android:hint="@string/wallet_desc_hint"
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no"
+                tools:targetApi="o" />
+
+            <TextView
+                style="@style/FormLabel"
+                android:labelFor="@+id/etSaldo"
+                android:text="@string/wallet_start_balance" />
+
+            <EditText
+                android:id="@+id/etSaldo"
+                style="@style/FormField"
+                android:hint="0"
+                android:digits="0123456789."
+                android:inputType="number"
+                android:importantForAutofill="no"
+                tools:targetApi="o" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCreate"
-        app:layout_constraintBottom_toBottomOf="parent"
+        style="@style/PrimaryButton"
         android:layout_width="match_parent"
-        android:layout_height="65dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:backgroundTint="@color/blue_bg"
-        android:layout_marginBottom="40dp"
-        android:text="Tambah Dompet"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        android:textColor="@color/white"
-        android:background="@drawable/bg_rounded_button"
-        tools:ignore="HardcodedText" />
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/wallet_save" />
 
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
