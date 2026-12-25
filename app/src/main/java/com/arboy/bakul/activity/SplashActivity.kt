@@ -14,7 +14,9 @@ class SplashActivity : BaseActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val openHome = Runnable {
-        startActivity(Intent(this, MainActivity::class.java))
+        val next =
+            if (PreferenceUtil.isIntroSeen(this)) MainActivity::class.java else IntroActivity::class.java
+        startActivity(Intent(this, next))
         finish()
     }
 

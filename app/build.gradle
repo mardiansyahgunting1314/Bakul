@@ -5,6 +5,11 @@ plugins {
     id 'kotlin-parcelize'
 }
 
+// Release signing values come only from the environment; see README "Release".
+def releaseKeystore = System.getenv("BAKUL_KEYSTORE_FILE")
+def releasePassword = System.getenv("BAKUL_KEYSTORE_PASSWORD")
+def canSignRelease = releaseKeystore && releasePassword && file(releaseKeystore).exists()
+
 android {
     namespace "com.arboy.bakul"
     compileSdk 35
@@ -13,14 +18,26 @@ android {
         applicationId "com.arboy.bakul"
         minSdk 23
         targetSdk 35
-        versionCode 3
-        versionName "1.2.0"
+        versionCode 4
+        versionName "1.3.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        release {
+            if (canSignRelease) {
+                storeFile file(releaseKeystore)
+                storePassword releasePassword
+                keyAlias "bakul"
+                keyPassword releasePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -59,4 +76,17 @@ dependencies {
     implementation "androidx.room:room-runtime:$roomVersion"
     implementation "androidx.room:room-ktx:$roomVersion"
     kapt "androidx.room:room-compiler:$roomVersion"
+}
+
+// Never fall back to a debug key: an APK signed with another key cannot update the installed app.
+gradle.taskGraph.whenReady { graph ->
+    def packagesRelease = graph.allTasks.any {
+        it.project == project && it.name in ["packageRelease", "signReleaseBundle"]
+    }
+    if (packagesRelease && !canSignRelease) {
+        throw new GradleException(
+            "Release signing is not configured. Set BAKUL_KEYSTORE_FILE (path to an existing " +
+                "keystore) and BAKUL_KEYSTORE_PASSWORD."
+        )
+    }
 }

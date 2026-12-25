@@ -12,6 +12,7 @@ import com.arboy.bakul.adapter.TransactionAdapter
 import com.arboy.bakul.database.Transaction
 import com.arboy.bakul.databinding.ActivityReportBinding
 import com.arboy.bakul.util.AppConstant
+import com.arboy.bakul.util.Categories
 import com.arboy.bakul.util.FinanceUtil
 import com.arboy.bakul.viewmodel.WalletViewModel
 
@@ -31,7 +32,11 @@ class ReportActivity : BaseActivity() {
         binding.toolbar.tvTitle.setText(R.string.home_report)
         binding.toolbar.ivBack.setOnClickListener { finish() }
 
-        transactionAdapter = TransactionAdapter(onEdit = ::openTransaction, onDelete = ::confirmDelete)
+        transactionAdapter = TransactionAdapter(
+            categoryLabel = { Categories.label(this, it) },
+            onEdit = ::openTransaction,
+            onDelete = ::confirmDelete
+        )
         binding.rvTransaction.layoutManager = LinearLayoutManager(this)
         binding.rvTransaction.adapter = transactionAdapter
 
@@ -75,7 +80,10 @@ class ReportActivity : BaseActivity() {
             .setTitle(R.string.feature_delete_title)
             .setMessage(R.string.feature_delete_transaction_msg)
             .setNegativeButton(R.string.feature_cancel, null)
-            .setPositiveButton(R.string.feature_delete) { _, _ -> walletViewModel.deleteTrans(transaction) }
+            .setPositiveButton(R.string.feature_delete) { _, _ ->
+                walletViewModel.deleteTrans(transaction)
+                showToast(getString(R.string.trx_deleted))
+            }
             .show()
     }
 

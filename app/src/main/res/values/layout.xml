@@ -1,0 +1,6 @@
+<resources>
+    <bool name="light_status_bar">true</bool>
+    <bool name="home_two_columns">false</bool>
+    <integer name="wallet_columns">1</integer>
+    <dimen name="recent_margin_top">16dp</dimen>
+</resources>

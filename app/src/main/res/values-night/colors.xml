@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_bg">#1B5FAE</color>
+    <color name="blue_text">#7FB5F5</color>
+    <color name="surface">#1E2228</color>
+    <color name="color_grey_bg">#121519</color>
+    <color name="color_black_text">#ECEFF3</color>
+    <color name="color_black_hint">#A9B1BC</color>
+    <color name="color_grey_selectornav">#3A414B</color>
+    <color name="green_income">#6FCF97</color>
+    <color name="red_bg">#FF8A80</color>
+</resources>

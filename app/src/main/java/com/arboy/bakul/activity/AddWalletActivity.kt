@@ -19,6 +19,7 @@ class AddWalletActivity : BaseActivity() {
         binding = ActivityAddWalletBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applySystemBars(binding.root, binding.toolbar.root)
+        scrollFooterOnShortScreens(binding.form, binding.footer)
 
         walletViewModel = ViewModelProvider(this)[WalletViewModel::class.java]
 
@@ -45,6 +46,9 @@ class AddWalletActivity : BaseActivity() {
                 saldo = FinanceUtil.parseAmount(binding.etSaldo.text.toString()).toString(),
                 status = 1
             )
-        ) { finish() }
+        ) {
+            showToast(getString(R.string.wallet_saved))
+            finish()
+        }
     }
 }

@@ -3,10 +3,10 @@
     <!--border color and border width-->
     <stroke
         android:width="2dp"
-        android:color="@color/blue_bg" />
+        android:color="@color/blue_text" />
 
     <solid
-        android:color="@color/white"/>
+        android:color="@color/surface"/>
 
     <!--border radius in dp-->
     <corners android:radius="12dp" />

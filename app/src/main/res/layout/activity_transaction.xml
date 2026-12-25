@@ -18,9 +18,12 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <LinearLayout
+        <com.arboy.bakul.view.ContentLayout
+            android:id="@+id/form"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:maxWidth="600dp"
             android:orientation="vertical"
             android:padding="20dp">
 
@@ -59,8 +62,9 @@
                 android:id="@+id/etAmount"
                 style="@style/FormField"
                 android:hint="0"
-                android:digits="0123456789."
+                android:digits="0123456789.,"
                 android:fontFamily="@font/nunito_bold"
+                android:imeOptions="flagNoExtractUi"
                 android:inputType="number"
                 android:minHeight="68dp"
                 android:textSize="28sp"
@@ -100,23 +104,34 @@
                 android:id="@+id/etNote"
                 style="@style/FormField"
                 android:hint="@string/trx_note_hint"
+                android:imeOptions="flagNoExtractUi"
                 android:inputType="textCapSentences"
                 android:importantForAutofill="no"
                 tools:targetApi="o" />
 
-        </LinearLayout>
+        </com.arboy.bakul.view.ContentLayout>
 
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSendTrans"
-        style="@style/PrimaryButton"
+    <com.arboy.bakul.view.ContentLayout
+        android:id="@+id/footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="16dp"
-        android:text="@string/trx_save" />
+        android:layout_gravity="center_horizontal"
+        android:maxWidth="600dp"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSendTrans"
+            style="@style/PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/trx_save" />
+
+    </com.arboy.bakul.view.ContentLayout>
 
 </LinearLayout>

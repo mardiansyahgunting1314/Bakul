@@ -1,64 +1,95 @@
 <resources>
-    <string name="app_name">Bakul</string>
-    <string name="pleaseEnterTitle">Isi nama dompet terlebih dahulu</string>
-    <string name="pleaseEnterSaldo">Isi jumlah terlebih dahulu</string>
-    <string name="str_kurang">Saldo dompet tidak cukup</string>
+    <string name="app_name" translatable="false">Bakul</string>
+    <string name="pleaseEnterTitle">Enter a wallet name first</string>
+    <string name="pleaseEnterSaldo">Enter an amount first</string>
+    <string name="str_kurang">Not enough balance in this wallet</string>
 
     <!-- New features -->
-    <string name="feature_categories">Kategori</string>
-    <string name="feature_search">Cari transaksi…</string>
-    <string name="feature_filter_all">Semua</string>
-    <string name="feature_filter_income">Uang Masuk</string>
-    <string name="feature_filter_expense">Uang Keluar</string>
-    <string name="feature_empty_report">Belum ada transaksi. Mulai catat pemasukan atau pengeluaran pertamamu.</string>
-    <string name="feature_empty_wallet">Belum ada dompet. Tambahkan dompet pertama untuk mulai mencatat.</string>
-    <string name="feature_total_income">Total Masuk</string>
-    <string name="feature_total_expense">Total Keluar</string>
-    <string name="feature_balance">Selisih</string>
-    <string name="feature_edit_transaction">Edit Transaksi</string>
-    <string name="feature_save">Simpan</string>
-    <string name="feature_cancel">Batal</string>
-    <string name="feature_delete_title">Hapus data?</string>
-    <string name="feature_delete">Hapus</string>
+    <string name="feature_categories">Category</string>
+    <string name="feature_search">Search transactions…</string>
+    <string name="feature_filter_all">All</string>
+    <string name="feature_filter_income">Money in</string>
+    <string name="feature_filter_expense">Money out</string>
+    <string name="feature_empty_report">No transactions yet. Record your first income or expense.</string>
+    <string name="feature_empty_wallet">No wallets yet. Add your first wallet to start recording.</string>
+    <string name="feature_total_income">Total in</string>
+    <string name="feature_total_expense">Total out</string>
+    <string name="feature_balance">Difference</string>
+    <string name="feature_edit_transaction">Edit transaction</string>
+    <string name="feature_cancel">Cancel</string>
+    <string name="feature_delete_title">Delete this?</string>
+    <string name="feature_delete">Delete</string>
 
-    <string name="feature_delete_transaction_msg">Saldo dompet akan disesuaikan. Data yang dihapus tidak bisa dikembalikan.</string>
-    <string name="feature_empty_search">Tidak ada transaksi yang cocok. Coba kata kunci atau filter lain.</string>
+    <string name="feature_delete_transaction_msg">The wallet balance will be adjusted. Deleted data cannot be recovered.</string>
+    <string name="feature_empty_search">No matching transactions. Try another keyword or filter.</string>
 
-    <string name="back">Kembali</string>
-    <string name="app_tagline">Catatan keuangan harianmu</string>
-    <string name="home_total_balance">Total saldo</string>
-    <string name="home_record">Catat transaksi</string>
-    <string name="home_create_wallet">Buat dompet pertama</string>
-    <string name="home_wallets">Dompet</string>
-    <string name="home_report">Laporan</string>
-    <string name="home_recent">Transaksi terbaru</string>
-    <string name="home_see_all">Lihat semua</string>
-    <string name="home_empty_wallet">Selamat datang di Bakul! Buat dompet dulu, misalnya Tunai atau Rekening Bank, lalu mulai catat keuanganmu.</string>
-    <string name="home_empty_transaction">Belum ada transaksi. Catat pemasukan atau pengeluaran pertamamu.</string>
+    <string name="back">Back</string>
+    <string name="app_tagline">Your daily money notes</string>
+    <string name="home_total_balance">Total balance</string>
+    <string name="home_record">Add transaction</string>
+    <string name="home_create_wallet">Create your first wallet</string>
+    <string name="home_wallets">Wallets</string>
+    <string name="home_report">Report</string>
+    <string name="home_recent">Recent transactions</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_empty_wallet">Welcome to Bakul! Create a wallet first, such as Cash or Bank account, then start recording your money.</string>
+    <string name="home_empty_transaction">No transactions yet. Record your first income or expense.</string>
 
-    <string name="wallet_title">Dompet Saya</string>
-    <string name="wallet_add">Tambah dompet</string>
-    <string name="wallet_active">Aktif</string>
-    <string name="wallet_balance">Saldo sekarang</string>
-    <string name="wallet_name">Nama dompet</string>
-    <string name="wallet_name_hint">Contoh: Tunai, Rekening Bank</string>
-    <string name="wallet_desc">Catatan (opsional)</string>
-    <string name="wallet_desc_hint">Contoh: Untuk belanja harian</string>
-    <string name="wallet_start_balance">Saldo awal</string>
-    <string name="wallet_save">Simpan dompet</string>
-    <string name="wallet_delete_msg">Dompet dan saldonya akan dihapus. Riwayat transaksinya tetap ada di laporan.</string>
+    <string name="wallet_title">My wallets</string>
+    <string name="wallet_add">Add wallet</string>
+    <string name="wallet_active">Active</string>
+    <string name="wallet_balance">Current balance</string>
+    <string name="wallet_name">Wallet name</string>
+    <string name="wallet_name_hint">Example: Cash, Bank account</string>
+    <string name="wallet_desc">Note (optional)</string>
+    <string name="wallet_desc_hint">Example: For daily shopping</string>
+    <string name="wallet_start_balance">Starting balance</string>
+    <string name="wallet_save">Save wallet</string>
+    <string name="wallet_delete_msg">The wallet and its balance will be deleted. Its transactions stay in the report.</string>
 
-    <string name="trx_new">Catat Transaksi</string>
-    <string name="trx_amount">Jumlah (Rp)</string>
-    <string name="trx_wallet">Dompet</string>
-    <string name="trx_note">Catatan (opsional)</string>
-    <string name="trx_note_hint">Contoh: Makan siang</string>
-    <string name="trx_save">Simpan transaksi</string>
-    <string name="trx_pick_wallet">Belum ada dompet aktif. Aktifkan atau tambah dompet dulu.</string>
-    <string name="trx_saved">Transaksi tersimpan</string>
-    <string name="trx_saved_desc">Saldo dompet dan laporan sudah diperbarui.</string>
-    <string name="trx_date">Tanggal</string>
-    <string name="trx_type">Jenis</string>
-    <string name="trx_value">Jumlah</string>
-    <string name="trx_done">Selesai</string>
+    <string name="trx_new">Add transaction</string>
+    <string name="trx_amount">Amount (Rp)</string>
+    <string name="trx_wallet">Wallet</string>
+    <string name="trx_note">Note (optional)</string>
+    <string name="trx_note_hint">Example: Lunch</string>
+    <string name="trx_save">Save transaction</string>
+    <string name="trx_pick_wallet">No active wallet. Turn one on or add a new one first.</string>
+    <string name="trx_saved">Transaction saved</string>
+
+    <string name="intro_title">Welcome to Bakul</string>
+    <string name="intro_offline_title">Fully offline</string>
+    <string name="intro_offline_desc">Your notes are stored on this device, not on a server.</string>
+    <string name="intro_internet_title">No internet, no account</string>
+    <string name="intro_internet_desc">Bakul does not ask for internet access, and you do not need to log in.</string>
+    <string name="intro_source_title">Open source</string>
+    <string name="intro_source_desc">The code is open for anyone to see on GitHub.</string>
+    <string name="intro_start">Start</string>
+
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_desc">A money notes app that is offline, needs no internet, and is open source (MIT license).</string>
+    <string name="about_author">Made by Mardiansyah Gunting</string>
+    <string name="about_link" translatable="false">github.com/mardiansyahgunting1314</string>
+    <string name="about_url" translatable="false">https://github.com/mardiansyahgunting1314</string>
+    <string name="about_no_browser">There is no browser to open this link.</string>
+    <string name="wallet_saved">Wallet saved</string>
+    <string name="wallet_deleted">Wallet deleted</string>
+    <string name="trx_deleted">Transaction deleted, balance adjusted</string>
+
+    <!-- Drives number and date formats -->
+    <string name="language_code">en</string>
+    <string name="language_label">Language</string>
+    <string name="language_id" translatable="false">Indonesia</string>
+    <string name="language_en" translatable="false">English</string>
+
+    <!-- Same order as Categories.KEYS -->
+    <string-array name="categories">
+        <item>Other</item>
+        <item>Food</item>
+        <item>Transport</item>
+        <item>Shopping</item>
+        <item>Bills</item>
+        <item>Salary</item>
+        <item>Entertainment</item>
+    </string-array>
 </resources>

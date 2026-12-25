@@ -31,4 +31,15 @@ class FinanceUtilTest {
         assertEquals(10_000L, FinanceUtil.balanceEffect("Uang Masuk", "10000"))
         assertEquals(-10_000L, FinanceUtil.balanceEffect("Uang Keluar", "10000"))
     }
+
+    @Test
+    fun englishChangesSeparatorsButKeepsRupiah() {
+        FinanceUtil.useLanguage(FinanceUtil.ENGLISH)
+        try {
+            assertEquals("Rp 4,275,000", FinanceUtil.formatRupiah(4_275_000))
+            assertEquals(1_500_000L, FinanceUtil.parseAmount("1,500,000"))
+        } finally {
+            FinanceUtil.useLanguage(FinanceUtil.INDONESIAN)
+        }
+    }
 }
