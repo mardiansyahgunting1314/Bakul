@@ -1,25 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-
-    <color name="colorPrimary">#2279D6</color>
+    <color name="colorPrimary">#1F73CC</color>
     <color name="colorPrimaryDark">#1B62B3</color>
-    <color name="colorAccent">#2279D6</color>
+    <color name="colorAccent">@color/blue_text</color>
 
-    <color name="blue_bg">#2279D6</color>
-    <color name="color_black_text">#333333</color>
-    <color name="color_black_hint">#757575</color>
-    <color name="green_income">#1B7F4B</color>
-    <color name="green_soft">#E3F4EB</color>
-    <color name="red_bg">#D32F2F</color>
+    <color name="blue_bg">#1F73CC</color>
+    <color name="blue_text">#1B66B8</color>
+    <color name="surface">#FFFFFF</color>
     <color name="color_grey_bg">#F2F1F4</color>
+    <color name="color_black_text">#333333</color>
+    <color name="color_black_hint">#666666</color>
     <color name="color_grey_selectornav">#CDD2E0</color>
-
+    <color name="green_income">#1B7F4B</color>
+    <color name="red_bg">#D32F2F</color>
 </resources>

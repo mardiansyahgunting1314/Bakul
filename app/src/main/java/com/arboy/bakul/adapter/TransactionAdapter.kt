@@ -14,6 +14,7 @@ import com.arboy.bakul.util.FinanceUtil
 
 /** The delete button is only shown when [onDelete] is given. */
 class TransactionAdapter(
+    private val categoryLabel: (String) -> String,
     private val onEdit: (Transaction) -> Unit,
     private val onDelete: ((Transaction) -> Unit)? = null
 ) : RecyclerView.Adapter<TransactionAdapter.ViewHolder>() {
@@ -36,11 +37,12 @@ class TransactionAdapter(
         @SuppressLint("SetTextI18n")
         fun bind(transaction: Transaction) {
             val isIncome = transaction.type == AppConstant.TYPE_INCOME
+            val category = categoryLabel(transaction.category)
             val hasNote = transaction.desc.isNotBlank()
 
-            binding.tvTitle.text = if (hasNote) transaction.desc else transaction.category
+            binding.tvTitle.text = if (hasNote) transaction.desc else category
             binding.tvSubtitle.text = listOfNotNull(
-                transaction.category.takeIf { hasNote },
+                category.takeIf { hasNote },
                 transaction.wallet_type,
                 FinanceUtil.formatDate(transaction.createdAt)
             ).joinToString(" · ")
@@ -69,7 +71,7 @@ class TransactionAdapter(
         query = searchQuery.trim()
         visible = all.filter { trx ->
             (filter == AppConstant.FILTER_ALL || trx.type == filter) &&
-                (query.isEmpty() || "${trx.wallet_type} ${trx.desc} ${trx.category} ${trx.nominal}"
+                (query.isEmpty() || "${trx.wallet_type} ${trx.desc} ${categoryLabel(trx.category)} ${trx.nominal}"
                     .contains(query, ignoreCase = true))
         }
         notifyDataSetChanged()

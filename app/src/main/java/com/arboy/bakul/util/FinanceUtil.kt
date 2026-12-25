@@ -8,14 +8,22 @@ import java.util.Locale
 
 object FinanceUtil {
 
-    private val indonesia = Locale("id", "ID")
+    const val INDONESIAN = "id"
+    const val ENGLISH = "en"
 
-    private val symbols = DecimalFormatSymbols(Locale.US).apply {
-        groupingSeparator = '.'
-        decimalSeparator = ','
+    private var locale = Locale(INDONESIAN, "ID")
+
+    /** The currency is always Rupiah; only separators and month names follow the language. */
+    fun useLanguage(code: String) {
+        locale = if (code == INDONESIAN) Locale(INDONESIAN, "ID") else Locale.US
     }
 
-    fun formatNumber(value: Long): String = DecimalFormat("#,##0", symbols).format(value)
+    fun formatNumber(value: Long): String {
+        val symbols = DecimalFormatSymbols(Locale.US).apply {
+            groupingSeparator = if (locale.language == INDONESIAN || locale.language == "in") '.' else ','
+        }
+        return DecimalFormat("#,##0", symbols).format(value)
+    }
 
     fun formatRupiah(value: Long): String =
         if (value < 0) "-Rp ${formatNumber(-value)}" else "Rp ${formatNumber(value)}"
@@ -37,6 +45,6 @@ object FinanceUtil {
 
     fun formatDate(timestamp: Long): String {
         if (timestamp <= 0L) return "-"
-        return SimpleDateFormat("dd MMM yyyy", indonesia).format(Date(timestamp))
+        return SimpleDateFormat("dd MMM yyyy", locale).format(Date(timestamp))
     }
 }

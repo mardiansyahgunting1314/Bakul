@@ -18,9 +18,12 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <LinearLayout
+        <com.arboy.bakul.view.ContentLayout
+            android:id="@+id/form"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:maxWidth="600dp"
             android:orientation="vertical"
             android:padding="20dp">
 
@@ -33,6 +36,7 @@
                 android:id="@+id/etTitle"
                 style="@style/FormField"
                 android:hint="@string/wallet_name_hint"
+                android:imeOptions="flagNoExtractUi"
                 android:inputType="textCapSentences"
                 android:maxLength="30"
                 android:importantForAutofill="no"
@@ -47,6 +51,7 @@
                 android:id="@+id/etDesc"
                 style="@style/FormField"
                 android:hint="@string/wallet_desc_hint"
+                android:imeOptions="flagNoExtractUi"
                 android:inputType="textCapSentences"
                 android:importantForAutofill="no"
                 tools:targetApi="o" />
@@ -60,24 +65,35 @@
                 android:id="@+id/etSaldo"
                 style="@style/FormField"
                 android:hint="0"
-                android:digits="0123456789."
+                android:digits="0123456789.,"
+                android:imeOptions="flagNoExtractUi"
                 android:inputType="number"
                 android:importantForAutofill="no"
                 tools:targetApi="o" />
 
-        </LinearLayout>
+        </com.arboy.bakul.view.ContentLayout>
 
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnCreate"
-        style="@style/PrimaryButton"
+    <com.arboy.bakul.view.ContentLayout
+        android:id="@+id/footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="16dp"
-        android:text="@string/wallet_save" />
+        android:layout_gravity="center_horizontal"
+        android:maxWidth="600dp"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCreate"
+            style="@style/PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/wallet_save" />
+
+    </com.arboy.bakul.view.ContentLayout>
 
 </LinearLayout>

@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.arboy.bakul.R
 import com.arboy.bakul.adapter.WalletAdapter
 import com.arboy.bakul.database.Wallet
@@ -24,7 +24,8 @@ class WalletActivity : BaseActivity(), WalletAdapter.walletEvents {
         applySystemBars(binding.root, binding.toolbar.root)
 
         val walletAdapter = WalletAdapter(this)
-        binding.rvWallet.layoutManager = LinearLayoutManager(this)
+        binding.rvWallet.layoutManager =
+            GridLayoutManager(this, resources.getInteger(R.integer.wallet_columns))
         binding.rvWallet.adapter = walletAdapter
 
         walletViewModel = ViewModelProvider(this)[WalletViewModel::class.java]
@@ -45,7 +46,10 @@ class WalletActivity : BaseActivity(), WalletAdapter.walletEvents {
             .setTitle(R.string.feature_delete_title)
             .setMessage(R.string.wallet_delete_msg)
             .setNegativeButton(R.string.feature_cancel, null)
-            .setPositiveButton(R.string.feature_delete) { _, _ -> walletViewModel.deleteTodo(wallet) }
+            .setPositiveButton(R.string.feature_delete) { _, _ ->
+                walletViewModel.deleteTodo(wallet)
+                showToast(getString(R.string.wallet_deleted))
+            }
             .show()
     }
 

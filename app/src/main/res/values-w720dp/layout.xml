@@ -1,0 +1,5 @@
+<resources>
+    <bool name="home_two_columns">true</bool>
+    <integer name="wallet_columns">2</integer>
+    <dimen name="recent_margin_top">0dp</dimen>
+</resources>
