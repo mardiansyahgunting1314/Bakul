@@ -2,7 +2,7 @@
 
 ## Overview
 
-Modernisasi aplikasi pencatatan keuangan Android "Bakul" — update dependency, migrasi dari API deprecated, perbaiki bug arsitektur, dan tambah resource yang hilang.
+Modernize the Android finance app "Bakul": update dependencies, migrate from deprecated APIs, fix architecture bugs, and add missing resources.
 
 ## Phase 1: Build Configuration
 
@@ -14,8 +14,8 @@ Modernisasi aplikasi pencatatan keuangan Android "Bakul" — update dependency, 
 | compileSdk | 30 | 35 |
 | targetSdk | 30 | 35 |
 | buildTools | 30.0.2 | 35.0.0 |
-| jcenter() | ada | hapus → mavenCentral() |
-| Plugin `kotlin-android-extensions` | ada | hapus |
+| jcenter() | present | remove → mavenCentral() |
+| Plugin `kotlin-android-extensions` | present | remove |
 | ViewBinding | — | enable |
 | Room | 2.1.0-alpha04 / 2.3.0-alpha04 | 2.6.1 |
 | Lifecycle | 2.0.0 | 2.7.0 |
@@ -23,41 +23,41 @@ Modernisasi aplikasi pencatatan keuangan Android "Bakul" — update dependency, 
 
 ## Phase 2: Code Migration
 
-### 2a. ViewBinding (ganti synthetic)
-- Enable `viewBinding` di app/build.gradle
-- Hapus semua `import kotlinx.android.synthetic.main.*`
-- Setiap activity binding via `DataBindingUtil` atau `ViewBinding.inflate`
-- Update adapter untuk terima binding, bukan inflate manual
+### 2a. ViewBinding (replaces synthetics)
+- Enable `viewBinding` in app/build.gradle
+- Remove every `import kotlinx.android.synthetic.main.*`
+- Bind each activity through `DataBindingUtil` or `ViewBinding.inflate`
+- Update adapters to take a binding instead of inflating manually
 
 ### 2b. ViewModelProviders migration
-- Ganti `ViewModelProviders.of(this).get(X)` → `ViewModelProvider(this).get(X)`
+- Replace `ViewModelProviders.of(this).get(X)` → `ViewModelProvider(this).get(X)`
 - Files: SignInActivity, RegisterActivity, WalletActivity, TransactionActivity, ReportActivity, AddWalletActivity
 
 ### 2c. Repository coroutine fix
-- `WalletRepository`: hapus pattern `runBlocking { launch(Dispatchers.IO) { ... } }` 
-- Ganti dengan `suspend` functions + `viewModelScope.launch` di ViewModel
-- `WalletDao.updateWalletSaldo` dan `updateWalletStatus`: ganti return type jadi `suspend`
+- `WalletRepository`: remove the pattern `runBlocking { launch(Dispatchers.IO) { ... } }` 
+- Replace it with `suspend` functions + `viewModelScope.launch` in the ViewModel
+- `WalletDao.updateWalletSaldo` and `updateWalletStatus`: change to `suspend` functions
 
 ### 2d. SessionManager bug fix
-- `getProfile`: `toString()` pada null SharedPreferences return "null" string
-- Fix dengan safe call + null check proper
+- `getProfile`: `toString()` on a null SharedPreferences value returns the string "null"
+- Fix with a safe call and a proper null check
 
 ## Phase 3: Missing Resources
 
-Buat placeholder vector drawables untuk:
-- `avatar` (icon orang)
-- `qr_code` (icon QR)
-- `send` (icon panah kirim)
-- `credit_card` (icon kartu)
-- `grafik` (icon chart)
-- `ic_jempul` (icon thumbs up)
-- `qrcode2` (icon QR alternate)
-- `idea` (icon lampu ide)
-- `bg_success_party` (background sukses)
+Create placeholder vector drawables for:
+- `avatar` (person icon)
+- `qr_code` (QR icon)
+- `send` (send arrow icon)
+- `credit_card` (card icon)
+- `grafik` (chart icon)
+- `ic_jempul` (thumbs-up icon)
+- `qrcode2` (alternate QR icon)
+- `idea` (light bulb icon)
+- `bg_success_party` (success background)
 
 ## Phase 4: Verify Build
 
-`./gradlew assembleDebug` → iterasi fix error sampai build success.
+`./gradlew assembleDebug` → fix errors until the build succeeds.
 
 ## Files Changed
 
