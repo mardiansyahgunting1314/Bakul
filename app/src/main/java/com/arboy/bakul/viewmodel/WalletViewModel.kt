@@ -16,9 +16,10 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
     private val allWalletActive: LiveData<List<Wallet>> = repository.getWalletActive()
     private val allTransactionList: LiveData<List<Transaction>> = repository.getTransactionList()
 
-    fun saveTodo(wallet: Wallet) {
+    fun saveTodo(wallet: Wallet, onSaved: () -> Unit) {
         viewModelScope.launch {
             repository.saveWallet(wallet)
+            onSaved()
         }
     }
 
@@ -34,33 +35,25 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun udpateWalletSaldo(saldo: String, wallet: Wallet) {
-        viewModelScope.launch {
-            repository.updateWalletSaldo(saldo, wallet)
-        }
-    }
-
     fun getAllTodoList(): LiveData<List<Wallet>> = allWalletList
 
     fun getWalletActive(): LiveData<List<Wallet>> = allWalletActive
-
-    fun saveTransaction(transaction: Transaction) {
-        viewModelScope.launch {
-            repository.saveTransaction(transaction)
-        }
-    }
 
     fun getAllTransaction(): LiveData<List<Transaction>> = allTransactionList
 
     fun deleteTrans(transaction: Transaction) {
         viewModelScope.launch {
-            repository.deleteTrans(transaction)
+            repository.removeTransaction(transaction)
         }
     }
 
-    fun updateTransaction(transaction: Transaction) {
+    /** Saves a new transaction, or replaces [old] when editing, and updates the wallet balance. */
+    fun saveTransaction(old: Transaction?, new: Transaction, onResult: (Boolean) -> Unit) {
         viewModelScope.launch {
-            repository.updateTransaction(transaction)
+            val saved =
+                if (old == null) repository.recordTransaction(new)
+                else repository.reviseTransaction(old, new)
+            onResult(saved)
         }
     }
 }

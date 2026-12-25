@@ -9,7 +9,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".activity.AddWalletActivity"
-            android:theme="@style/AppTheme.StatusBarWhite"/>
+            android:theme="@style/AppTheme.StatusBarWhite"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activity.SuccessTransactionActivity"
             android:theme="@style/AppTheme.StatusBarCustom" />
@@ -18,25 +19,14 @@
             android:theme="@style/AppTheme.StatusBarWhite" />
         <activity
             android:name=".activity.TransactionActivity"
-            android:theme="@style/AppTheme.StatusBarWhite" />
+            android:theme="@style/AppTheme.StatusBarWhite"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.WalletActivity"
             android:theme="@style/AppTheme.StatusBarWhite" />
         <activity
-            android:name=".activity.QrCodeActivity"
-            android:theme="@style/AppTheme.StatusBarCustom" />
-        <activity
-            android:name=".activity.SuccessRegisterActivity"
-            android:theme="@style/AppTheme.StatusBarWhite" />
-        <activity
-            android:name=".activity.SignInActivity"
-            android:theme="@style/AppTheme.StatusBarWhite" />
-        <activity
-            android:name=".activity.RegisterActivity"
-            android:theme="@style/AppTheme.StatusBarWhite" />
-        <activity
             android:name=".activity.SplashActivity"
-            android:theme="@style/AppTheme.StatusBarCustom"
+            android:theme="@style/AppTheme.Splash"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

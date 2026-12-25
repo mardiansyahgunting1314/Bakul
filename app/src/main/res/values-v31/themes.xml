@@ -1,0 +1,7 @@
+<resources>
+    <style name="AppTheme.Splash" parent="AppTheme.StatusBarCustom">
+        <item name="android:windowBackground">@color/blue_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/blue_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

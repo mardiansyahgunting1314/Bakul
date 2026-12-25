@@ -1,25 +1,21 @@
 package com.arboy.bakul.util
 
 import android.content.Context
-import android.content.SharedPreferences
-import android.content.SharedPreferences.Editor
 
 object PreferenceUtil {
 
-    private var context: Context? = null
-    val NAME = "app_preference"
-    val SETUP_REGISTER = "register"
-    val SETUP_LOGIN = "login"
-    val SALDO = "saldo_masuk"
-    val UANG_MASUK = "uang_masuk"
-    val UANG_KELUAR = "uang_keluar"
+    private const val NAME = "app_preference"
 
-    fun getPref(context: Context): SharedPreferences? {
-        return context.getSharedPreferences(NAME, Context.MODE_PRIVATE)
+    /**
+     * Versions before 1.2.0 had a local sign-in that stored the profile, including the
+     * password, as plain text. Remove whatever is left of it on updated installs.
+     */
+    fun clearLegacyAccount(context: Context) {
+        context.getSharedPreferences(NAME, Context.MODE_PRIVATE)
+            .edit()
+            .remove("user")
+            .remove("register")
+            .remove("login")
+            .apply()
     }
-
-    fun getEditor(context: Context): Editor? {
-        return context.getSharedPreferences(NAME, Context.MODE_PRIVATE).edit()
-    }
-
 }

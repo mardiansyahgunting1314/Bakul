@@ -2,9 +2,8 @@ package com.arboy.bakul.activity
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import androidx.appcompat.app.AlertDialog
-import androidx.lifecycle.Observer
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.arboy.bakul.R
@@ -15,7 +14,6 @@ import com.arboy.bakul.viewmodel.WalletViewModel
 
 class WalletActivity : BaseActivity(), WalletAdapter.walletEvents {
 
-    private lateinit var walletAdapter: WalletAdapter
     private lateinit var walletViewModel: WalletViewModel
     private lateinit var binding: ActivityWalletBinding
 
@@ -23,30 +21,29 @@ class WalletActivity : BaseActivity(), WalletAdapter.walletEvents {
         super.onCreate(savedInstanceState)
         binding = ActivityWalletBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBars(binding.root, binding.toolbar.root)
 
-        transparentStatusBar()
-        initView()
-    }
-
-    private fun initView() {
+        val walletAdapter = WalletAdapter(this)
         binding.rvWallet.layoutManager = LinearLayoutManager(this)
-        walletAdapter = WalletAdapter(this)
         binding.rvWallet.adapter = walletAdapter
 
-        walletViewModel = ViewModelProvider(this).get(WalletViewModel::class.java)
-        walletViewModel.getAllTodoList().observe(this, Observer { wallets ->
+        walletViewModel = ViewModelProvider(this)[WalletViewModel::class.java]
+        walletViewModel.getAllTodoList().observe(this) { wallets ->
             walletAdapter.setAllTodoItems(wallets)
-            binding.tvEmptyWallet.visibility = if (wallets.isEmpty()) View.VISIBLE else View.GONE
-        })
+            binding.tvEmptyWallet.isVisible = wallets.isEmpty()
+        }
 
+        binding.toolbar.tvTitle.setText(R.string.wallet_title)
         binding.toolbar.ivBack.setOnClickListener { finish() }
-        binding.tvTitleWallet.setOnClickListener { startActivity(Intent(this, AddWalletActivity::class.java)) }
+        binding.btnAddWallet.setOnClickListener {
+            startActivity(Intent(this, AddWalletActivity::class.java))
+        }
     }
 
     override fun onMenuClicked(wallet: Wallet) {
         AlertDialog.Builder(this)
             .setTitle(R.string.feature_delete_title)
-            .setMessage(R.string.feature_delete_msg)
+            .setMessage(R.string.wallet_delete_msg)
             .setNegativeButton(R.string.feature_cancel, null)
             .setPositiveButton(R.string.feature_delete) { _, _ -> walletViewModel.deleteTodo(wallet) }
             .show()

@@ -40,19 +40,15 @@ class WalletRepository(application: Application) {
         wallet.id?.let { walletDao.updateWalletStatus(status, it) }
     }
 
-    suspend fun updateWalletSaldo(saldo: String, wallet: Wallet) {
-        wallet.id?.let { walletDao.updateWalletSaldo(saldo, it) }
-    }
+    /** Returns false, without saving anything, when the wallet does not have enough money. */
+    suspend fun recordTransaction(transaction: Transaction): Boolean =
+        walletDao.recordTransaction(transaction)
 
-    suspend fun saveTransaction(transaction: Transaction) {
-        walletDao.saveTransaction(transaction)
-    }
+    /** Returns false, without saving anything, when the wallet does not have enough money. */
+    suspend fun reviseTransaction(old: Transaction, new: Transaction): Boolean =
+        walletDao.reviseTransaction(old, new)
 
-    suspend fun deleteTrans(transaction: Transaction) {
-        walletDao.deleteTrans(transaction)
-    }
-
-    suspend fun updateTransaction(transaction: Transaction) {
-        walletDao.updateTransaction(transaction)
+    suspend fun removeTransaction(transaction: Transaction) {
+        walletDao.removeTransaction(transaction)
     }
 }
